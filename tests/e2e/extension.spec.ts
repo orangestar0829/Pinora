@@ -342,6 +342,8 @@ test("Chromium Alpha: native bookmarks, drag, local media, synchronization and r
       await page.getByRole("menuitem", { name: "移动到…" }).click();
       await dialog().getByLabel("目标文件夹").selectOption(base);
       await dialog().getByRole("button", { name: "移动", exact: true }).click();
+      // The dialog ignores Escape until the native move and refresh finish.
+      await expect(dialog()).toHaveCount(0);
       await page.keyboard.press("Escape");
       await expect(tile("GitHub")).toBeVisible();
     });
