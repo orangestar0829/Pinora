@@ -6,6 +6,8 @@ try {
     (theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches)
       ? "dark"
       : "light";
+  document.documentElement.dataset.preset =
+    localStorage.getItem("pinora.preset") === "bento" ? "bento" : "classic";
 } catch {
   /* Storage can be disabled. */
 }

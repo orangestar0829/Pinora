@@ -296,6 +296,10 @@ h1 {
   text-overflow: ellipsis;
   line-height: 1.55;
 }
+/* Title and meta stack inside cards in other styles; classic lays them out directly. */
+.tile-text {
+  display: contents;
+}
 .labels-two .tile-title {
   white-space: normal;
   display: -webkit-box;

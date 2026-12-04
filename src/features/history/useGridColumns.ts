@@ -1,11 +1,15 @@
 import { useLayoutEffect, useState } from "react";
 import type { Settings } from "../../storage/settings";
 
-export function useGridColumns({
-  tileSize,
-  gapX,
-  maxWidth,
-}: Pick<Settings["layout"], "tileSize" | "gapX" | "maxWidth">) {
+export function useGridColumns(
+  {
+    tileSize,
+    gapX,
+    maxWidth,
+  }: Pick<Settings["layout"], "tileSize" | "gapX" | "maxWidth">,
+  // Styles change track widths without resizing the grid element.
+  preset?: Settings["preset"],
+) {
   const [grid, setGrid] = useState<HTMLDivElement | null>(null);
   const [columns, setColumns] = useState(1);
 
@@ -32,7 +36,7 @@ export function useGridColumns({
       observer.disconnect();
     };
     // Tile size and gap can change the column count without resizing the grid.
-  }, [grid, tileSize, gapX, maxWidth]);
+  }, [grid, tileSize, gapX, maxWidth, preset]);
 
   return { gridRef: setGrid, columns };
 }

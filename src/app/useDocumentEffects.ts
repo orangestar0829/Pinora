@@ -13,6 +13,11 @@ export function useThemeAttribute(theme: Settings["theme"]) {
     return () => media.removeEventListener("change", apply);
   }, [theme]);
 }
+export function usePresetAttribute(preset: Settings["preset"]) {
+  useEffect(() => {
+    document.documentElement.dataset.preset = preset;
+  }, [preset]);
+}
 // Ctrl/Cmd+F focuses search; Escape clears the query, then walks up a folder.
 export function useDashboardShortcuts({
   searchRef,

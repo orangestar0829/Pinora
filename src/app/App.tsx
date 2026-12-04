@@ -19,7 +19,11 @@ import { SettingsPanel } from "../features/settings/SettingsPanel";
 import { Background } from "../features/settings/Background";
 import { CustomIconDialog } from "../features/settings/CustomIconDialog";
 import { useFolderNavigation } from "./useFolderNavigation";
-import { useDashboardShortcuts, useThemeAttribute } from "./useDocumentEffects";
+import {
+  useDashboardShortcuts,
+  usePresetAttribute,
+  useThemeAttribute,
+} from "./useDocumentEffects";
 import { Topbar } from "./Topbar";
 import { Notices, RecoveryDialog } from "./Notices";
 import { BookmarkSection } from "./BookmarkSection";
@@ -110,6 +114,7 @@ function Dashboard({ runtime }: { runtime: Runtime }) {
     navigate,
   });
   useThemeAttribute(settings.theme);
+  usePresetAttribute(settings.preset);
   async function open(node: BookmarkNode, event?: MouseEvent) {
     if (node.folder) navigate(node.id);
     else if (node.url) {

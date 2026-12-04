@@ -1,4 +1,5 @@
 import {
+  useCallback,
   useEffect,
   useRef,
   useState,
@@ -21,6 +22,40 @@ import type { Runtime } from "../../app/runtime";
 import { canMove, type BookmarkNode } from "../../domain/tree";
 import type { BookmarkAction } from "./BookmarkDialogs";
 import { safeHref } from "../../domain/url";
+import { MONOGRAM_TONES, monogram } from "../../components/siteIcon";
+import { useGridColumns } from "../history/useGridColumns";
+
+// Up/Down move to the closest tile in the next row, whatever the tile widths.
+function verticalNeighbor(
+  items: HTMLElement[],
+  current: HTMLElement,
+  down: boolean,
+) {
+  const from = current.getBoundingClientRect();
+  const center = from.left + from.width / 2;
+  const rows = items
+    .filter((item) => item !== current)
+    .map((item) => ({ item, rect: item.getBoundingClientRect() }))
+    .filter(({ rect }) =>
+      down ? rect.top >= from.bottom - 1 : rect.bottom <= from.top + 1,
+    );
+  if (!rows.length) return down ? items[items.length - 1] : items[0];
+  const edge = down
+    ? Math.min(...rows.map(({ rect }) => rect.top))
+    : Math.max(...rows.map(({ rect }) => rect.bottom));
+  const row = rows.filter(({ rect }) =>
+    down ? rect.top <= edge + 1 : rect.bottom >= edge - 1,
+  );
+  const distance = (rect: DOMRect) =>
+    rect.left > center
+      ? rect.left - center
+      : rect.right < center
+        ? center - rect.right
+        : 0;
+  return row.reduce((best, entry) =>
+    distance(entry.rect) < distance(best.rect) ? entry : best,
+  ).item;
+}
 export function BookmarkGrid({
   nodes,
   runtime,
@@ -49,8 +84,24 @@ export function BookmarkGrid({
     zone: string;
     valid: boolean;
   }>();
-  const grid = useRef<HTMLDivElement>(null);
+  const grid = useRef<HTMLDivElement | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const { layout, preset } = runtime.settings.value;
+  const bento = preset === "bento";
+  const { gridRef, columns } = useGridColumns(layout, preset);
+  // Folders take the palette in order, so neighbours never share a color.
+  const folderTones = new Map(
+    nodes
+      .filter((node) => node.folder)
+      .map((node, index) => [node.id, index % MONOGRAM_TONES]),
+  );
+  const attachGrid = useCallback(
+    (element: HTMLDivElement | null) => {
+      grid.current = element;
+      gridRef(element);
+    },
+    [gridRef],
+  );
   useEffect(() => {
     if (!menu) return;
     menuRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
@@ -138,8 +189,8 @@ export function BookmarkGrid({
   return (
     <>
       <div
-        className={`bookmark-grid labels-${runtime.settings.value.layout.labels}`}
-        ref={grid}
+        className={`bookmark-grid labels-${layout.labels}`}
+        ref={attachGrid}
         onKeyDown={(event) => {
           const focused = document.activeElement as HTMLElement;
           const id =
@@ -162,37 +213,31 @@ export function BookmarkGrid({
                 "[data-bookmark-id]",
               ),
             ];
-            const width = items[0]?.getBoundingClientRect().width ?? 148;
-            const columns = Math.max(
-              1,
-              Math.round(
-                (grid.current!.clientWidth +
-                  runtime.settings.value.layout.gapX) /
-                  (width + runtime.settings.value.layout.gapX),
-              ),
-            );
-            const step =
-              event.key === "ArrowRight"
-                ? 1
-                : event.key === "ArrowLeft"
-                  ? -1
-                  : event.key === "ArrowDown"
-                    ? columns
-                    : -columns;
+            const index = nodes.indexOf(current);
             event.preventDefault();
-            items[
-              Math.max(
-                0,
-                Math.min(items.length - 1, nodes.indexOf(current) + step),
-              )
-            ]?.focus();
+            if (event.key === "ArrowRight" || event.key === "ArrowLeft")
+              items[
+                Math.max(
+                  0,
+                  Math.min(
+                    items.length - 1,
+                    index + (event.key === "ArrowRight" ? 1 : -1),
+                  ),
+                )
+              ]?.focus();
+            else if (items[index])
+              verticalNeighbor(
+                items,
+                items[index],
+                event.key === "ArrowDown",
+              )?.focus();
           }
         }}
       >
         {nodes.map((item) => (
           <div
             key={item.id}
-            className={`bookmark-tile ${drag === item.id ? "dragging" : ""} ${drop?.id === item.id ? `drop-${drop.zone} ${drop.valid ? "drop-valid" : "drop-invalid"}` : ""}`}
+            className={`bookmark-tile ${bento && item.folder ? `folder-tile tone-${folderTones.get(item.id)} ${columns >= 3 ? "wide" : ""}` : ""} ${drag === item.id ? "dragging" : ""} ${drop?.id === item.id ? `drop-${drop.zone} ${drop.valid ? "drop-valid" : "drop-invalid"}` : ""}`}
             draggable={!searching && !item.protected && !item.readOnly}
             onDragStart={(e) => {
               setDrag(item.id);
@@ -251,21 +296,26 @@ export function BookmarkGrid({
               }}
             >
               <BookmarkIcon node={item} runtime={runtime} />
-              <span className="tile-title">{item.title}</span>
-              {runtime.settings.value.layout.showHostname && (
-                <span className="tile-meta">
-                  {item.folder
-                    ? `${item.children.length} 个项目`
-                    : item.hostname}
-                </span>
-              )}
-              {searching && (
-                <span className="tile-path">
-                  {item.path
-                    .slice(-2)
-                    .map((id) => runtime.bookmarks.tree.nodes.get(id)?.title)
-                    .join(" / ")}
-                </span>
+              <span className="tile-text">
+                <span className="tile-title">{item.title}</span>
+                {layout.showHostname && (
+                  <span className="tile-meta">
+                    {item.folder
+                      ? `${item.children.length} 个项目`
+                      : item.hostname}
+                  </span>
+                )}
+                {searching && (
+                  <span className="tile-path">
+                    {item.path
+                      .slice(-2)
+                      .map((id) => runtime.bookmarks.tree.nodes.get(id)?.title)
+                      .join(" / ")}
+                  </span>
+                )}
+              </span>
+              {bento && item.folder && item.children.length > 0 && (
+                <FolderStack node={item} runtime={runtime} />
               )}
             </a>
             <button
@@ -399,5 +449,31 @@ export function BookmarkGrid({
         </div>
       )}
     </>
+  );
+}
+
+// Bento folders show who lives inside: up to four overlapping letter badges.
+function FolderStack({
+  node,
+  runtime,
+}: {
+  node: BookmarkNode;
+  runtime: Runtime;
+}) {
+  const children = node.children
+    .slice(0, 4)
+    .map((id) => runtime.bookmarks.tree.nodes.get(id))
+    .filter((child): child is BookmarkNode => !!child);
+  return (
+    <span className="tile-stack" aria-hidden="true">
+      {children.map((child) => {
+        const { letter, tone } = monogram(child.hostname, child.title);
+        return (
+          <span key={child.id} className={`monogram tone-${tone}`}>
+            {child.folder ? <Folder size={13} strokeWidth={2.4} /> : letter}
+          </span>
+        );
+      })}
+    </span>
   );
 }

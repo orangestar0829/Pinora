@@ -9,6 +9,7 @@ import type { Runtime } from "../../app/runtime";
 import type { RecentVisit } from "../../types/browser";
 import { hostname, safeHref } from "../../domain/url";
 import { useGridColumns } from "./useGridColumns";
+import { BadgeIcon } from "../../components/BookmarkIcon";
 
 type Status = "loading" | "permission" | "denied" | "ready" | "error";
 
@@ -27,7 +28,10 @@ export function RecentVisits({
   const alive = useRef(false);
   const revision = useRef(0);
   const denied = useRef(false);
-  const { gridRef, columns } = useGridColumns(runtime.settings.value.layout);
+  const { gridRef, columns } = useGridColumns(
+    runtime.settings.value.layout,
+    runtime.settings.value.preset,
+  );
   const maxRows = Math.max(1, Math.min(4, rows));
 
   const refresh = useCallback(
@@ -174,12 +178,14 @@ export function RecentVisits({
                 }}
               >
                 <VisitIcon url={visit.url} runtime={runtime} />
-                <span className="tile-title">
-                  {visit.title || hostname(visit.url)}
+                <span className="tile-text">
+                  <span className="tile-title">
+                    {visit.title || hostname(visit.url)}
+                  </span>
+                  {runtime.settings.value.layout.showHostname && (
+                    <span className="tile-meta">{hostname(visit.url)}</span>
+                  )}
                 </span>
-                {runtime.settings.value.layout.showHostname && (
-                  <span className="tile-meta">{hostname(visit.url)}</span>
-                )}
               </a>
             </div>
           ))}
@@ -200,6 +206,10 @@ export function RecentVisits({
 
 function VisitIcon({ url, runtime }: { url: string; runtime: Runtime }) {
   const [failed, setFailed] = useState<string>();
+  if (runtime.settings.value.preset === "bento")
+    return (
+      <BadgeIcon adapter={runtime.adapter} url={url} label={hostname(url)} />
+    );
   const source = runtime.adapter.favicon(url, 64);
   return (
     <span className="bookmark-icon">

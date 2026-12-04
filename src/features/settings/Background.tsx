@@ -57,7 +57,12 @@ export function Background({ settings }: { settings: Settings }) {
   };
   return (
     <>
-      <div className="wallpaper-layer" style={style} aria-hidden="true" />
+      <div
+        className="wallpaper-layer"
+        data-type={bg.type}
+        style={style}
+        aria-hidden="true"
+      />
       <div
         className="wallpaper-overlay"
         style={{ opacity: bg.type === "image" ? bg.overlay / 100 : 0 }}

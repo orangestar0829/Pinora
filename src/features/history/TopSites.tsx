@@ -9,6 +9,7 @@ import type { Runtime } from "../../app/runtime";
 import type { PopularSite } from "../../types/browser";
 import { hostname, safeHref } from "../../domain/url";
 import { useGridColumns } from "./useGridColumns";
+import { BadgeIcon } from "../../components/BookmarkIcon";
 
 type Status = "loading" | "permission" | "ready" | "error";
 
@@ -27,7 +28,10 @@ export function TopSites({
   const alive = useRef(false);
   const revision = useRef(0);
   const maxRows = Math.max(1, Math.min(4, rows));
-  const { gridRef, columns } = useGridColumns(runtime.settings.value.layout);
+  const { gridRef, columns } = useGridColumns(
+    runtime.settings.value.layout,
+    runtime.settings.value.preset,
+  );
 
   const refresh = useCallback(
     async (keepVisible = false) => {
@@ -153,12 +157,14 @@ export function TopSites({
                 }}
               >
                 <SiteIcon url={site.url} runtime={runtime} />
-                <span className="tile-title">
-                  {site.title || hostname(site.url)}
+                <span className="tile-text">
+                  <span className="tile-title">
+                    {site.title || hostname(site.url)}
+                  </span>
+                  {runtime.settings.value.layout.showHostname && (
+                    <span className="tile-meta">{hostname(site.url)}</span>
+                  )}
                 </span>
-                {runtime.settings.value.layout.showHostname && (
-                  <span className="tile-meta">{hostname(site.url)}</span>
-                )}
               </a>
             </div>
           ))}
@@ -179,6 +185,10 @@ export function TopSites({
 
 function SiteIcon({ url, runtime }: { url: string; runtime: Runtime }) {
   const [failed, setFailed] = useState<string>();
+  if (runtime.settings.value.preset === "bento")
+    return (
+      <BadgeIcon adapter={runtime.adapter} url={url} label={hostname(url)} />
+    );
   const source = runtime.adapter.favicon(url, 64);
   return (
     <span className="bookmark-icon">

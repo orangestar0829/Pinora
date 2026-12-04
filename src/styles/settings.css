@@ -128,6 +128,24 @@
   background: #3b4c3d;
   border-color: #4f6552;
 }
+.preset-option.bento .preset-preview {
+  background: #fff4e0;
+  border: 2px solid #141414;
+}
+.preset-option.bento .preset-preview i {
+  border: 2px solid #141414;
+  border-radius: 5px;
+  box-shadow: 2px 2px 0 #141414;
+}
+.preset-option.bento .preset-preview i:nth-child(1) {
+  background: #ffd447;
+}
+.preset-option.bento .preset-preview i:nth-child(2) {
+  background: #ff9ec4;
+}
+.preset-option.bento .preset-preview i:nth-child(3) {
+  background: #8fb5ff;
+}
 .theme-option.system .theme-preview {
   background: linear-gradient(110deg, #f2f0e8 50%, #242e27 50%);
 }

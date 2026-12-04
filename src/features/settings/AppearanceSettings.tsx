@@ -92,6 +92,39 @@ export function AppearanceSettings({
           </button>
         ))}
       </div>
+      <h3>风格</h3>
+      <p>
+        经典保持简洁的卡片；撞色拼贴使用粗描边、硬投影和高饱和色块，文件夹会占更大的格子。
+      </p>
+      <div className="theme-options preset-options">
+        {(
+          [
+            { value: "classic", label: "经典" },
+            { value: "bento", label: "撞色拼贴" },
+          ] as const
+        ).map(({ value, label }) => (
+          <button
+            className={`theme-option preset-option ${value}`}
+            aria-pressed={settings.preset === value}
+            key={value}
+            onClick={() =>
+              update((draft) => {
+                draft.preset = value;
+              })
+            }
+          >
+            <span className="theme-preview preset-preview">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span>
+              {label}
+              {settings.preset === value && <Check size={15} />}
+            </span>
+          </button>
+        ))}
+      </div>
       <Field label="点击书签时">
         <select
           value={settings.openMode}

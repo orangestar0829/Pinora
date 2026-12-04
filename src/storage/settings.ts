@@ -2,6 +2,7 @@ import type { BrowserAdapter, OpenMode } from "../types/browser";
 export interface Settings {
   schemaVersion: 1;
   theme: "light" | "dark" | "system";
+  preset: "classic" | "bento";
   openMode: OpenMode;
   bookmarkFolderId: string | null;
   showRecentVisits: boolean;
@@ -34,6 +35,7 @@ export interface Settings {
 export const defaults: Settings = {
   schemaVersion: 1,
   theme: "light",
+  preset: "classic",
   openMode: "current",
   bookmarkFolderId: null,
   showRecentVisits: true,
@@ -128,6 +130,7 @@ export function migrateSettings(value: unknown): Settings {
   return {
     schemaVersion: 1,
     theme: pick(data.theme, ["light", "dark", "system"], d.theme),
+    preset: pick(data.preset, ["classic", "bento"], d.preset),
     openMode: pick(data.openMode, ["current", "new", "background"], d.openMode),
     bookmarkFolderId:
       typeof data.bookmarkFolderId === "string" &&
@@ -221,6 +224,7 @@ export class SettingsService {
     this.needsRecovery = false;
     try {
       localStorage.setItem("pinora.theme", this.value.theme);
+      localStorage.setItem("pinora.preset", this.value.preset);
     } catch {
       /* disposable hint */
     }

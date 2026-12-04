@@ -1,0 +1,415 @@
+/* 撞色拼贴 (bento) style preset. Every rule is scoped to the preset, so the
+   classic style in app.css stays untouched. Loaded after app.css. */
+:root[data-preset="bento"] {
+  --b-ink: #141414;
+  --b-line: #141414;
+  --b-card: #ffffff;
+  --b-muted: #57524a;
+  --b-bg: #fff4e0;
+  --b-dots: #1414141c;
+  --b-highlight: #ffd447;
+  --b-yellow: #ffd447;
+  --b-pink: #ff9ec4;
+  --b-blue: #8fb5ff;
+  --b-green: #6ee7b7;
+  --b-orange: #ffa963;
+  --b-lilac: #c9b6ff;
+  --b-focus: #2f62ff;
+  --b-border: 2.5px solid var(--b-line);
+  --b-shadow: 5px 5px 0 var(--b-line);
+  --ink: var(--b-ink);
+  --muted: var(--b-muted);
+  --surface: var(--b-card);
+  --card: var(--b-card);
+  --input: var(--b-card);
+  --border: var(--b-line);
+  --accent: var(--b-ink);
+  --accent-soft: var(--b-yellow);
+  --sidebar: #f6e7c8;
+  --shadow: var(--b-shadow);
+  --default-canvas: var(--b-bg);
+  --page-bg: var(--b-bg);
+  color: var(--b-ink);
+  background: var(--b-bg);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    "PingFang SC",
+    "Microsoft YaHei UI",
+    "Microsoft YaHei",
+    sans-serif;
+}
+:root[data-preset="bento"][data-theme="dark"] {
+  --b-ink: #f4f1ea;
+  --b-line: #f4f1ea;
+  --b-card: #25252b;
+  --b-muted: #b6b0a6;
+  --b-bg: #18181b;
+  --b-dots: #ffffff14;
+  --b-highlight: #6a4cff;
+  --b-focus: #8fb5ff;
+  --accent-soft: #3a3a44;
+  --sidebar: #1f1f24;
+}
+:root[data-preset="bento"] .tone-0 {
+  --tone: var(--b-yellow);
+}
+:root[data-preset="bento"] .tone-1 {
+  --tone: var(--b-pink);
+}
+:root[data-preset="bento"] .tone-2 {
+  --tone: var(--b-blue);
+}
+:root[data-preset="bento"] .tone-3 {
+  --tone: var(--b-green);
+}
+:root[data-preset="bento"] .tone-4 {
+  --tone: var(--b-orange);
+}
+:root[data-preset="bento"] .tone-5 {
+  --tone: var(--b-lilac);
+}
+:root[data-preset="bento"] :is(button, a, input, select):focus-visible {
+  outline: 3px solid var(--b-focus);
+  outline-offset: 3px;
+}
+:root[data-preset="bento"] .wallpaper-layer[data-type="solid"] {
+  background-image: radial-gradient(var(--b-dots) 1.2px, transparent 1.4px);
+  background-size: 22px 22px !important;
+  background-repeat: repeat !important;
+}
+
+/* Header */
+:root[data-preset="bento"] .topbar {
+  min-height: 88px;
+}
+:root[data-preset="bento"] .bookmarks-heading h2 {
+  padding: 0 4px;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  background: linear-gradient(
+    transparent 58%,
+    var(--b-highlight) 58%,
+    var(--b-highlight) 92%,
+    transparent 92%
+  );
+}
+:root[data-preset="bento"] .search {
+  height: 48px;
+  padding: 0 10px 0 14px;
+  border: var(--b-border);
+  border-radius: 14px;
+  background: var(--b-card);
+  box-shadow: var(--b-shadow);
+  color: var(--b-ink);
+}
+:root[data-preset="bento"] .search input {
+  width: 260px;
+  font-size: 15px;
+  font-weight: 600;
+}
+:root[data-preset="bento"] .search input::placeholder {
+  color: var(--b-muted);
+  font-weight: 500;
+}
+:root[data-preset="bento"] .search kbd {
+  padding: 3px 7px;
+  border: 2px solid #141414;
+  border-radius: 8px;
+  background: var(--b-yellow);
+  color: #141414;
+  font-size: 11px;
+  font-weight: 800;
+}
+:root[data-preset="bento"] .settings-trigger {
+  width: 48px;
+  height: 48px;
+  border: var(--b-border);
+  border-radius: 14px;
+  background: var(--b-pink);
+  color: #141414;
+  box-shadow: var(--b-shadow);
+}
+:root[data-preset="bento"] .settings-trigger:hover {
+  background: var(--b-pink);
+  color: #141414;
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--b-line);
+}
+
+/* Bookmark cards */
+:root[data-preset="bento"] .bookmark-grid {
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, calc(var(--tile-size) * 1.25)), 1fr)
+  );
+  gap: max(14px, var(--gap-y)) max(14px, var(--gap-x));
+}
+:root[data-preset="bento"] .bookmark-tile {
+  border: var(--b-border);
+  border-radius: var(--tile-radius);
+  background: var(--b-card);
+  box-shadow: var(--b-shadow);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+:root[data-preset="bento"] .bookmark-tile:hover {
+  transform: translate(-2px, -2px);
+  border-color: var(--b-line);
+  box-shadow: 7px 7px 0 var(--b-line);
+}
+:root[data-preset="bento"] .bookmark-tile:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--b-line);
+}
+:root[data-preset="bento"] .tile-main {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  min-height: 0;
+  padding: 14px 16px;
+  text-align: left;
+}
+:root[data-preset="bento"] .tile-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+:root[data-preset="bento"] .tile-title {
+  font-weight: 800;
+  line-height: 1.35;
+}
+:root[data-preset="bento"] .tile-meta {
+  margin-top: 1px;
+  font-size: 12px;
+  color: var(--b-muted);
+}
+:root[data-preset="bento"] .tile-path {
+  margin-top: 2px;
+  font-size: 11px;
+}
+:root[data-preset="bento"] .labels-hidden .tile-main {
+  justify-content: center;
+}
+:root[data-preset="bento"]
+  .labels-hidden
+  .tile-text:not(:has(.tile-meta, .tile-path)) {
+  display: none;
+}
+:root[data-preset="bento"] .bookmark-icon {
+  flex: none;
+  margin: 0;
+  overflow: hidden;
+  border: 2px solid var(--b-line);
+  border-radius: calc(var(--icon-size) * 0.28);
+  background: var(--b-card);
+  color: var(--b-ink);
+  font-size: calc(var(--icon-size) * 0.45);
+  font-weight: 900;
+}
+:root[data-preset="bento"] .bookmark-icon.has-favicon {
+  background: #ffffff;
+}
+:root[data-preset="bento"] .bookmark-icon.has-favicon img {
+  width: 60%;
+  height: 60%;
+  border-radius: 0;
+}
+:root[data-preset="bento"] .bookmark-icon svg {
+  width: 55%;
+  height: 55%;
+}
+:root[data-preset="bento"] .monogram {
+  background: var(--tone);
+  color: #141414;
+}
+:root[data-preset="bento"] .folder-corner {
+  display: none;
+}
+/* Folders: a colored block, twice as wide when the grid has room. */
+:root[data-preset="bento"] .folder-tile {
+  background: var(--tone);
+  color: #141414;
+}
+:root[data-preset="bento"] .folder-tile.wide {
+  grid-column: span 2;
+}
+:root[data-preset="bento"] .folder-tile .tile-meta {
+  color: #141414;
+  opacity: 0.7;
+}
+:root[data-preset="bento"] .folder-tile .bookmark-icon {
+  border-color: #141414;
+  background: #ffffff;
+  color: #141414;
+}
+:root[data-preset="bento"] .tile-stack {
+  display: flex;
+  flex: none;
+  padding-right: 8px;
+}
+:root[data-preset="bento"] .folder-tile:not(.wide) .tile-stack {
+  display: none;
+}
+:root[data-preset="bento"] .tile-stack > span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-right: -8px;
+  border: 2px solid #141414;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 900;
+}
+:root[data-preset="bento"] .tile-menu {
+  top: 6px;
+  right: 6px;
+  padding: 2px;
+  border: 2px solid var(--b-line);
+  border-radius: 9px;
+  background: var(--b-card);
+  color: var(--b-ink);
+}
+:root[data-preset="bento"] .tile-menu:hover {
+  background: var(--b-yellow);
+  color: #141414;
+}
+
+/* Recent visits and top sites become panels. */
+:root[data-preset="bento"] .recent-visits,
+:root[data-preset="bento"] .top-sites {
+  margin-top: 30px;
+  padding: 16px 20px 22px;
+  border: var(--b-border);
+  border-radius: 22px;
+  background: var(--b-card);
+  box-shadow: var(--b-shadow);
+}
+:root[data-preset="bento"]:not([data-theme="dark"]) .top-sites {
+  background: var(--b-green);
+}
+:root[data-preset="bento"]
+  :is(.recent-visits, .top-sites)
+  .recent-visits-heading {
+  margin-bottom: 14px;
+}
+:root[data-preset="bento"]
+  :is(.recent-visits, .top-sites)
+  .recent-visits-heading
+  h2 {
+  font-size: 18px;
+  font-weight: 900;
+}
+:root[data-preset="bento"] .history-grid .bookmark-tile {
+  border-width: 2px;
+  box-shadow: 3px 3px 0 var(--b-line);
+}
+:root[data-preset="bento"] .history-grid .bookmark-tile:hover {
+  box-shadow: 5px 5px 0 var(--b-line);
+}
+:root[data-preset="bento"] .history-grid .tile-main {
+  padding: 10px 14px 10px 10px;
+}
+:root[data-preset="bento"] .top-sites .bookmark-tile,
+:root[data-preset="bento"] .top-sites .tile-main {
+  border-radius: 999px;
+}
+:root[data-preset="bento"] .top-sites .bookmark-icon {
+  border-radius: 50%;
+}
+
+/* Shared controls */
+:root[data-preset="bento"] .empty-state {
+  border: 2.5px dashed var(--b-line);
+  border-radius: 22px;
+  background: var(--b-card);
+}
+:root[data-preset="bento"] .empty-icon {
+  border: var(--b-border);
+  background: var(--b-yellow);
+  color: #141414;
+  box-shadow: 3px 3px 0 var(--b-line);
+}
+:root[data-preset="bento"] .button {
+  border: 2px solid var(--b-line);
+  border-radius: 12px;
+  background: var(--b-card);
+  color: var(--b-ink);
+  font-weight: 800;
+  box-shadow: 3px 3px 0 var(--b-line);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s,
+    background 0.12s;
+}
+:root[data-preset="bento"] .button:hover:not(:disabled) {
+  background: var(--b-card);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--b-line);
+}
+:root[data-preset="bento"] .button:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--b-line);
+}
+:root[data-preset="bento"] .button.primary,
+:root[data-preset="bento"] .button.primary:hover:not(:disabled),
+:root[data-preset="bento"] .button.selected {
+  background: var(--b-yellow);
+  color: #141414;
+}
+:root[data-preset="bento"] .button.danger,
+:root[data-preset="bento"] .button.danger:hover:not(:disabled) {
+  background: #ff6b5a;
+  color: #141414;
+}
+:root[data-preset="bento"] .dialog-backdrop {
+  background: #14141466;
+  backdrop-filter: none;
+}
+:root[data-preset="bento"] .dialog {
+  border: var(--b-border);
+  border-radius: 20px;
+  box-shadow: 8px 8px 0 var(--b-line);
+}
+:root[data-preset="bento"] .context-menu {
+  border: var(--b-border);
+  border-radius: 14px;
+  box-shadow: var(--b-shadow);
+}
+:root[data-preset="bento"] .context-menu button:hover:not(:disabled) {
+  background: var(--b-yellow);
+  color: #141414;
+}
+:root[data-preset="bento"] .settings-tabs {
+  border: 2px solid var(--b-line);
+}
+:root[data-preset="bento"] .settings-tabs button.active {
+  background: var(--b-yellow);
+  color: #141414;
+  box-shadow: 2px 2px 0 var(--b-line);
+}
+:root[data-preset="bento"] .theme-option[aria-pressed="true"] {
+  border: 2px solid var(--b-line);
+  box-shadow: 3px 3px 0 var(--b-line);
+}
+@media (max-width: 1150px) {
+  :root[data-preset="bento"] .search input {
+    width: 180px;
+  }
+}
+@media (max-width: 760px) {
+  :root[data-preset="bento"] .topbar {
+    min-height: 72px;
+  }
+  :root[data-preset="bento"] .bookmarks-heading h2 {
+    font-size: 24px;
+  }
+  :root[data-preset="bento"] .search input {
+    width: 100%;
+  }
+}
