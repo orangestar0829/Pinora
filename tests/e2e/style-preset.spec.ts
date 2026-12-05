@@ -122,6 +122,30 @@ test("the bento style switches from settings, persists and keeps arrow keys spat
       animations: "disabled",
     });
 
+    // At night the style keeps its rules: warm gray outlines, black hard
+    // shadows, and folders as deep fills of their hue with bright accents.
+    const link = tile("Preset link 0");
+    await page.mouse.move(0, 0);
+    await expect(folder).toHaveCSS("background-color", "rgb(255, 212, 71)");
+    await expect(link).toHaveCSS("box-shadow", /rgb\(20, 20, 20\) 5px 5px 0px/);
+    await settings("深色");
+    await page.mouse.move(0, 0);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(folder).toHaveCSS("background-color", "rgb(74, 59, 18)");
+    await expect(folder.locator(".tile-meta")).toHaveCSS(
+      "color",
+      "rgb(255, 212, 71)",
+    );
+    await expect(link).toHaveCSS("border-top-color", "rgb(107, 101, 91)");
+    await expect(link).toHaveCSS("box-shadow", /rgb\(0, 0, 0\) 5px 5px 0px/);
+    await page.screenshot({
+      path: test.info().outputPath("bento-dark.png"),
+      fullPage: true,
+      animations: "disabled",
+    });
+    await settings("浅色");
+    await expect(folder).toHaveCSS("background-color", "rgb(255, 212, 71)");
+
     // The startup hint applies the style before settings load on a new page.
     await page.reload();
     await expect(page.locator("html")).toHaveAttribute("data-preset", "bento");
