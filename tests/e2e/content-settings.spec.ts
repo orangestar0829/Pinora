@@ -44,7 +44,7 @@ test("content visibility and row settings control the home sections", async () =
     await openSettings();
     const historyToggle = page
       .locator(".content-setting")
-      .filter({ hasText: "历史记录" })
+      .filter({ hasText: "最近访问" })
       .getByRole("checkbox");
     const topSitesToggle = page
       .locator(".content-setting")
@@ -53,17 +53,17 @@ test("content visibility and row settings control the home sections", async () =
     await expect(historyToggle).toBeChecked();
     await expect(topSitesToggle).not.toBeChecked();
     await page
-      .getByRole("combobox", { name: "历史记录展示行数" })
+      .getByRole("combobox", { name: "最近访问展示行数" })
       .selectOption("1");
     await expect(
-      page.getByRole("combobox", { name: "历史记录展示行数" }),
+      page.getByRole("combobox", { name: "最近访问展示行数" }),
     ).toHaveValue("1");
     await historyToggle.click();
     await expect(historyToggle).not.toBeChecked();
     await topSitesToggle.click();
     await expect(topSitesToggle).toBeChecked();
     await expect(
-      page.locator(".content-setting").filter({ hasText: "历史记录" }),
+      page.locator(".content-setting").filter({ hasText: "最近访问" }),
     ).toContainText("未授权");
     await expect(
       page.locator(".content-setting").filter({ hasText: "热门网站" }),
@@ -75,7 +75,7 @@ test("content visibility and row settings control the home sections", async () =
       page.locator(".top-sites .recent-visits-heading p"),
     ).toHaveCount(0);
     await expect(page.locator(".top-sites")).toContainText(
-      "请在设置中授予热门网站权限",
+      "请在设置中为「热门网站」获取权限",
     );
 
     await openSettings();

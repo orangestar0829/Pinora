@@ -128,7 +128,7 @@ export function TopSites({
         </div>
       ) : status === "permission" ? (
         <div className="recent-visits-state">
-          <p>请在设置中授予热门网站权限。</p>
+          <p>请在设置中为「热门网站」获取权限。</p>
         </div>
       ) : status === "error" ? (
         <div className="recent-visits-state" role="alert">

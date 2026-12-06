@@ -149,7 +149,9 @@ export function RecentVisits({
               ? "尚未获得浏览历史权限。你可以再次启用，并在浏览器提示中允许访问。"
               : "允许读取浏览历史后，在这里显示最近访问的网页。"}
           </p>
-          <p className="recent-visits-hint">请在设置中授予历史记录权限。</p>
+          <p className="recent-visits-hint">
+            请在设置中为「最近访问」获取权限。
+          </p>
         </div>
       ) : status === "error" ? (
         <div className="recent-visits-state" role="alert">

@@ -28,7 +28,7 @@ test("Recent visits read native history and clear when the permission check chan
     await page.goto(newtab);
     const section = () =>
       page.getByRole("region", { name: "最近访问", exact: true });
-    await expect(section()).toContainText("请在设置中授予历史记录权限");
+    await expect(section()).toContainText("请在设置中为「最近访问」获取权限");
     expect(
       await page.evaluate(() =>
         chrome.permissions.contains({ permissions: ["history"] }),
@@ -42,11 +42,11 @@ test("Recent visits read native history and clear when the permission check chan
     await page.getByRole("button", { name: "布局", exact: true }).click();
     await page
       .locator(".content-setting")
-      .filter({ hasText: "历史记录" })
+      .filter({ hasText: "最近访问" })
       .getByRole("button", { name: "获取权限", exact: true })
       .click();
     await page.getByRole("button", { name: "关闭", exact: true }).click();
-    await expect(section()).toContainText("请在设置中授予历史记录权限");
+    await expect(section()).toContainText("请在设置中为「最近访问」获取权限");
     await expect(section().locator(".bookmark-tile")).toHaveCount(0);
     await context.close();
 
@@ -170,7 +170,7 @@ test("Recent visits read native history and clear when the permission check chan
     });
     await expect(section().locator(".bookmark-tile")).toHaveCount(0);
     await expect(
-      section().getByText("请在设置中授予历史记录权限"),
+      section().getByText("请在设置中为「最近访问」获取权限"),
     ).toBeVisible();
   } finally {
     await context.close();

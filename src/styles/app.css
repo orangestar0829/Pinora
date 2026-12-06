@@ -459,6 +459,81 @@ h1 {
 .section-drop-after::after {
   bottom: calc(var(--section-drop-after) - 2px);
 }
+/* A custom background (an image, a gradient or a chosen color) can be any
+   brightness, so text that sits straight on the page gets a plate in the
+   style's own surface color. The default canvases keep the open look. Each
+   style sets the --plate-* tokens; bento's history sections are already
+   opaque panels and need none. */
+:root {
+  --plate-bg: #fffef9f0;
+  --plate-border: 1px solid var(--border);
+  --plate-radius: 12px;
+  --plate-shadow: none;
+  --plate-blur: blur(10px);
+  --plate-pad: 6px 14px;
+}
+:root[data-theme="dark"] {
+  --plate-bg: #29322bf0;
+}
+:root[data-backdrop="custom"] .bookmarks-heading,
+:root[data-backdrop="custom"]:not([data-preset="bento"])
+  :is(.recent-visits, .top-sites)
+  :is(.recent-visits-heading, .recent-visits-state),
+:root[data-backdrop="custom"] .main-content .form-error,
+:root[data-backdrop="custom"] .pagination > span,
+:root[data-backdrop="custom"] .preview-banner {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--plate-pad);
+  border: var(--plate-border);
+  border-radius: var(--plate-radius);
+  background: var(--plate-bg);
+  box-shadow: var(--plate-shadow);
+  backdrop-filter: var(--plate-blur);
+}
+:root[data-backdrop="custom"]:not([data-preset="bento"])
+  :is(.recent-visits, .top-sites)
+  .recent-visits-state {
+  padding: 12px 16px;
+}
+:root[data-backdrop="custom"] .empty-state {
+  background: var(--plate-bg);
+  backdrop-filter: var(--plate-blur);
+}
+/* The grip floats just right of the heading plate, so the plate hugs the
+   title while the grip still appears on hover. */
+:root[data-backdrop="custom"] .bookmarks-heading:has(.section-handle),
+:root[data-backdrop="custom"]:not([data-preset="bento"])
+  :is(.recent-visits, .top-sites)
+  .recent-visits-heading:has(.section-handle) {
+  margin-right: 34px;
+}
+:root[data-backdrop="custom"] .bookmarks-heading .section-handle,
+:root[data-backdrop="custom"]:not([data-preset="bento"])
+  :is(.recent-visits, .top-sites)
+  .section-handle {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 8px);
+  margin: 0;
+  translate: 0 -50%;
+}
+:root[data-backdrop="custom"]:not([data-preset="bento"]) .section-handle {
+  border: var(--plate-border);
+  background: var(--plate-bg);
+  backdrop-filter: var(--plate-blur);
+}
+/* Hairline dividers vanish into a busy image; spacing and the heading plates
+   keep the sections apart. */
+:root[data-backdrop="custom"]:not([data-preset="bento"])
+  :is(
+    .recent-visits,
+    .top-sites,
+    .home-section[data-section="bookmarks"]:not(.home-first)
+  ) {
+  border-top-color: transparent;
+}
 .recent-visits-state p {
   margin: 0;
   color: var(--muted);
@@ -755,6 +830,9 @@ h1 {
   }
 }
 @media (max-width: 760px) {
+  :root {
+    --plate-pad: 5px 10px;
+  }
   .workspace {
     --page-gutter: 20px;
   }
