@@ -364,10 +364,11 @@ test("queued icon pruning cannot delete a mapping after its bookmark snapshot is
   service.stop();
 });
 
-test("style preset defaults to classic, accepts bento and leaves a startup hint", async () => {
+test("style preset defaults to classic, accepts glass and bento and leaves a startup hint", async () => {
   expect(migrateSettings({ schemaVersion: 1 }).preset).toBe("classic");
+  expect(migrateSettings({ preset: "glass" }).preset).toBe("glass");
   expect(migrateSettings({ preset: "bento" }).preset).toBe("bento");
-  for (const preset of ["", "Bento", "brutal", 1, null, {}])
+  for (const preset of ["", "Bento", "Glass", "brutal", 1, null, {}])
     expect(migrateSettings({ preset }).preset).toBe("classic");
   localStorage.clear();
   const service = new SettingsService(createPreviewAdapter());
@@ -378,5 +379,9 @@ test("style preset defaults to classic, accepts bento and leaves a startup hint"
   });
   expect(service.value.preset).toBe("bento");
   expect(localStorage.getItem("pinora.preset")).toBe("bento");
+  await service.update((draft) => {
+    draft.preset = "glass";
+  });
+  expect(localStorage.getItem("pinora.preset")).toBe("glass");
   service.stop();
 });

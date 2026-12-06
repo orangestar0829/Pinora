@@ -1,0 +1,228 @@
+/* 经典 (classic) style: warm paper and ink, hairline dividers, almost no
+   shadows, and a single vermilion accent for focus, selection, primary
+   buttons and section dots. app.css holds the shared structure; every rule
+   here is scoped to the style, so 雾面玻璃 and 撞色拼贴 are untouched. */
+:root[data-preset="classic"] {
+  --ink: #2b2620;
+  --muted: #84796a;
+  --accent: #c2553a;
+  --accent-soft: #f6e7df;
+  --surface: #fffdf8;
+  --sidebar: #f2ede3;
+  --border: #e6dfd2;
+  --input: #fffdf8;
+  --card: #fffdf8;
+  --shadow: 0 2px 4px #3a2a1412, 0 18px 32px -16px #3a2a1452;
+  --page-bg: #f2ede4;
+  --default-canvas: #f2ede4;
+  --paper-line-strong: transparent;
+  --paper-tile-line: transparent;
+  --paper-rest: 0 1px 2px #3a2a1412, 0 6px 16px -10px #3a2a1429;
+  --paper-icon-bg: #f4eee3;
+  --paper-folder-bg: #f1e5cd;
+  --paper-folder-ink: #9c7a43;
+  --paper-primary: #c2553a;
+  --paper-primary-ink: #ffffff;
+  --paper-backdrop: #2b261f47;
+  --paper-pop: 0 24px 60px -24px #3a2a1466;
+  color: var(--ink);
+  background: var(--page-bg);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    "PingFang SC",
+    "Microsoft YaHei UI",
+    "Microsoft YaHei",
+    sans-serif;
+}
+:root[data-preset="classic"][data-theme="dark"] {
+  --ink: #ece4d6;
+  --muted: #9e9384;
+  --accent: #e5836b;
+  --accent-soft: #3b2923;
+  --surface: #27241f;
+  --sidebar: #1f1d19;
+  --border: #37322b;
+  --input: #24211d;
+  --card: #24211d;
+  --shadow: 0 16px 32px -18px #000000cc;
+  --page-bg: #1b1916;
+  --default-canvas: #1b1916;
+  --paper-line-strong: #51493e;
+  --paper-tile-line: #35302a;
+  --paper-rest: inset 0 1px 0 #ffffff0a;
+  --paper-icon-bg: #e8dfcf;
+  --paper-folder-bg: #3b3226;
+  --paper-folder-ink: #dcb985;
+  --paper-primary: #e5836b;
+  --paper-primary-ink: #1b1916;
+  --paper-backdrop: #00000080;
+  --paper-pop: 0 24px 60px -20px #000000d9;
+}
+:root[data-preset="classic"] ::selection {
+  background: var(--accent-soft);
+}
+:root[data-preset="classic"] :is(button, a, input, select):focus-visible {
+  outline: 2px solid var(--accent);
+}
+:root[data-preset="classic"] .topbar {
+  min-height: 76px;
+}
+:root[data-preset="classic"] .bookmarks-heading h2 {
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+:root[data-preset="classic"] .search {
+  padding: 9px 10px 9px 16px;
+  border-color: var(--border);
+  border-radius: 999px;
+  background: var(--input);
+  box-shadow: 0 1px 0 #0000000a;
+}
+:root[data-preset="classic"] .search input {
+  width: 220px;
+  font-size: 13px;
+}
+:root[data-preset="classic"] .search kbd {
+  padding: 2px 7px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sidebar);
+  color: var(--muted);
+  font-size: 10px;
+}
+:root[data-preset="classic"] .icon-button:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+:root[data-preset="classic"] .bookmark-tile {
+  border-color: var(--paper-tile-line);
+  background: var(--card);
+  box-shadow: var(--paper-rest);
+}
+:root[data-preset="classic"] .bookmark-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--paper-line-strong);
+  box-shadow: var(--shadow);
+}
+:root[data-preset="classic"] .bookmark-icon {
+  border-radius: calc(var(--icon-size) * 0.3);
+  background: var(--paper-icon-bg);
+  color: var(--accent);
+}
+:root[data-preset="classic"] .bookmark-icon img {
+  width: 60%;
+  height: 60%;
+  border-radius: 4px;
+}
+:root[data-preset="classic"] .bookmark-icon.folder-icon {
+  background: var(--paper-folder-bg);
+  color: var(--paper-folder-ink);
+}
+:root[data-preset="classic"] .tile-title {
+  font-weight: 600;
+}
+:root[data-preset="classic"] .tile-meta {
+  font-size: 11px;
+}
+:root[data-preset="classic"] .folder-corner {
+  display: none;
+}
+:root[data-preset="classic"] .tile-menu {
+  border-radius: 8px;
+  background: var(--surface);
+}
+:root[data-preset="classic"] :is(.recent-visits, .top-sites) {
+  border-top-color: var(--border);
+}
+:root[data-preset="classic"]
+  :is(.recent-visits, .top-sites)
+  .recent-visits-heading
+  h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 650;
+}
+:root[data-preset="classic"]
+  :is(.recent-visits, .top-sites)
+  .recent-visits-heading
+  h2::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+:root[data-preset="classic"] .button {
+  border-color: var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+:root[data-preset="classic"] .button.primary,
+:root[data-preset="classic"] .button.primary:hover {
+  border-color: var(--paper-primary);
+  background: var(--paper-primary);
+  color: var(--paper-primary-ink);
+}
+:root[data-preset="classic"] .dialog-backdrop {
+  background: var(--paper-backdrop);
+  backdrop-filter: blur(3px);
+}
+:root[data-preset="classic"] .dialog {
+  border-color: var(--border);
+  border-radius: 20px;
+  box-shadow: var(--paper-pop);
+}
+:root[data-preset="classic"] .context-menu {
+  border-color: var(--border);
+  border-radius: 14px;
+  box-shadow: var(--paper-pop);
+}
+:root[data-preset="classic"] .context-menu button {
+  border-radius: 8px;
+}
+:root[data-preset="classic"] .context-menu button:hover {
+  background: var(--accent-soft);
+}
+:root[data-preset="classic"] .settings-tabs {
+  background: var(--sidebar);
+}
+:root[data-preset="classic"] .settings-tabs button.active {
+  background: var(--surface);
+  box-shadow: 0 1px 3px #0000001a;
+  color: var(--accent);
+}
+:root[data-preset="classic"] .theme-option[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+:root[data-preset="classic"] .theme-option.light .theme-preview {
+  border-color: #e6dfd2;
+  background: #f2ede4;
+}
+:root[data-preset="classic"]
+  .theme-option:is(.light, .system)
+  .theme-preview
+  i {
+  border-color: #e6dfd2;
+  background: #fffdf8;
+}
+:root[data-preset="classic"] .theme-option.dark .theme-preview {
+  border-color: #37322b;
+  background: #1b1916;
+}
+:root[data-preset="classic"] .theme-option.dark .theme-preview i {
+  border-color: #37322b;
+  background: #2a2621;
+}
+:root[data-preset="classic"] .theme-option.system .theme-preview {
+  background: linear-gradient(110deg, #f2ede4 50%, #1b1916 50%);
+}
+:root[data-preset="classic"] .empty-icon {
+  background: var(--accent-soft);
+  color: var(--accent);
+}

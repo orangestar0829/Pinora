@@ -1,0 +1,262 @@
+/* 雾面玻璃 (glass) style: a soft aurora gradient behind translucent frosted
+   cards, an indigo accent, larger radii and softer shadows. Built on the
+   shared structure in app.css and scoped to the style. */
+:root[data-preset="glass"] {
+  --ink: #1f1c3a;
+  --muted: #69668a;
+  --accent: #5a55e0;
+  --accent-soft: #e8e7fd;
+  --surface: #ffffffd9;
+  --sidebar: #ffffff73;
+  --border: #ffffffb8;
+  --input: #ffffff94;
+  --card: #ffffff8c;
+  --shadow: 0 18px 40px -20px #3b2f8a66;
+  --page-bg: #f3f1fa;
+  --default-canvas: #f3f1fa;
+  --glass-mesh:
+    radial-gradient(60% 55% at 10% 6%, #ffd5e6 0%, #ffd5e600 62%),
+    radial-gradient(55% 50% at 90% 4%, #d3e0ff 0%, #d3e0ff00 62%),
+    radial-gradient(70% 60% at 55% 108%, #d4f2e8 0%, #d4f2e800 62%),
+    linear-gradient(#f5f3fb, #f0eff8);
+  --glass-card-hover: #ffffffb3;
+  --glass-line-strong: #ffffff;
+  --glass-lift: inset 0 1px 0 #ffffffb3;
+  --glass-rest: 0 10px 26px -18px #3b2f8a4d;
+  --glass-icon-bg: #ffffff;
+  --glass-icon-shadow: 0 4px 10px -4px #3b2f8a40;
+  --glass-folder-bg: linear-gradient(160deg, #ffffff, #ecebff);
+  --glass-folder-ink: #5a55e0;
+  --glass-divider: #ffffffa6;
+  --glass-primary: linear-gradient(135deg, #6b63ff, #9a6bff);
+  --glass-primary-ink: #ffffff;
+  --glass-backdrop: #1f1c3a38;
+  --glass-pop: 0 30px 70px -28px #2a217080;
+  color: var(--ink);
+  background: var(--page-bg);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    "PingFang SC",
+    "Microsoft YaHei UI",
+    "Microsoft YaHei",
+    sans-serif;
+}
+:root[data-preset="glass"][data-theme="dark"] {
+  --ink: #eceaff;
+  --muted: #a4a1c9;
+  --accent: #a9a6ff;
+  --accent-soft: #a9a6ff26;
+  --surface: #1d1b36e6;
+  --sidebar: #ffffff0f;
+  --border: #ffffff1c;
+  --input: #ffffff12;
+  --card: #ffffff0f;
+  --shadow: 0 20px 44px -18px #000000cc;
+  --page-bg: #0e0d1d;
+  --default-canvas: #0e0d1d;
+  --glass-mesh:
+    radial-gradient(60% 55% at 8% 0%, #3d2b80 0%, #3d2b8000 62%),
+    radial-gradient(52% 48% at 94% 6%, #10476d 0%, #10476d00 62%),
+    radial-gradient(70% 60% at 55% 112%, #4b1f55 0%, #4b1f5500 64%),
+    linear-gradient(#100f20, #0c0b19);
+  --glass-card-hover: #ffffff17;
+  --glass-line-strong: #ffffff38;
+  --glass-lift: inset 0 1px 0 #ffffff14;
+  --glass-rest: 0 12px 28px -18px #000000b3;
+  --glass-icon-bg: #f1f0ff;
+  --glass-icon-shadow: 0 4px 12px -4px #00000099;
+  --glass-folder-bg: linear-gradient(160deg, #a9a6ff40, #a9a6ff1a);
+  --glass-folder-ink: #cfcdff;
+  --glass-divider: #ffffff14;
+  --glass-primary: linear-gradient(135deg, #7d75ff, #a77bff);
+  --glass-primary-ink: #ffffff;
+  --glass-backdrop: #05041080;
+  --glass-pop: 0 30px 70px -24px #000000e6;
+}
+:root[data-preset="glass"] ::selection {
+  background: var(--accent-soft);
+}
+:root[data-preset="glass"] :is(button, a, input, select):focus-visible {
+  outline: 2px solid var(--accent);
+}
+/* The aurora replaces only the default canvas; chosen colors, gradients and
+   wallpapers stay as they are. */
+:root[data-preset="glass"] .wallpaper-layer[data-canvas="default"] {
+  background-image: var(--glass-mesh);
+}
+:root[data-preset="glass"] .topbar {
+  min-height: 78px;
+}
+:root[data-preset="glass"] .bookmarks-heading h2 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+:root[data-preset="glass"] .search {
+  padding: 10px 10px 10px 16px;
+  border-color: var(--border);
+  border-radius: 999px;
+  background: var(--input);
+  box-shadow: var(--glass-lift), var(--glass-rest);
+  backdrop-filter: blur(18px) saturate(1.4);
+}
+:root[data-preset="glass"] .search input {
+  width: 230px;
+  font-size: 13px;
+}
+:root[data-preset="glass"] .search kbd {
+  padding: 2px 7px;
+  border-color: var(--border);
+  border-radius: 999px;
+  background: var(--sidebar);
+  color: var(--muted);
+  font-size: 10px;
+}
+:root[data-preset="glass"] .icon-button {
+  border-radius: 999px;
+}
+:root[data-preset="glass"] .icon-button:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+:root[data-preset="glass"] .bookmark-tile {
+  border-color: var(--border);
+  border-radius: calc(var(--tile-radius) + 4px);
+  background: var(--card);
+  box-shadow: var(--glass-lift), var(--glass-rest);
+  backdrop-filter: blur(20px) saturate(1.5);
+}
+:root[data-preset="glass"] .tile-main {
+  border-radius: inherit;
+}
+:root[data-preset="glass"] .bookmark-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--glass-line-strong);
+  background: var(--glass-card-hover);
+  box-shadow: var(--glass-lift), var(--shadow);
+}
+:root[data-preset="glass"] .bookmark-icon {
+  border-radius: calc(var(--icon-size) * 0.32);
+  background: var(--glass-icon-bg);
+  color: var(--accent);
+  box-shadow: var(--glass-icon-shadow);
+}
+:root[data-preset="glass"] .bookmark-icon img {
+  width: 58%;
+  height: 58%;
+  border-radius: 4px;
+}
+:root[data-preset="glass"] .bookmark-icon.folder-icon {
+  background: var(--glass-folder-bg);
+  color: var(--glass-folder-ink);
+}
+:root[data-preset="glass"] .tile-title {
+  font-weight: 600;
+}
+:root[data-preset="glass"] .tile-meta {
+  font-size: 11px;
+}
+:root[data-preset="glass"] .folder-corner {
+  display: none;
+}
+:root[data-preset="glass"] .tile-menu {
+  border-radius: 999px;
+  background: var(--surface);
+}
+:root[data-preset="glass"] :is(.recent-visits, .top-sites) {
+  border-top-color: var(--glass-divider);
+}
+:root[data-preset="glass"]
+  :is(.recent-visits, .top-sites)
+  .recent-visits-heading
+  h2 {
+  font-size: 16px;
+  font-weight: 700;
+}
+:root[data-preset="glass"] .button {
+  border-color: var(--border);
+  border-radius: 999px;
+  background: var(--input);
+}
+:root[data-preset="glass"] .button.primary,
+:root[data-preset="glass"] .button.primary:hover {
+  border-color: transparent;
+  background: var(--glass-primary);
+  color: var(--glass-primary-ink);
+}
+:root[data-preset="glass"] .dialog-backdrop {
+  background: var(--glass-backdrop);
+  backdrop-filter: blur(8px);
+}
+:root[data-preset="glass"] .dialog {
+  border-color: var(--border);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: var(--glass-lift), var(--glass-pop);
+  backdrop-filter: blur(30px) saturate(1.5);
+}
+:root[data-preset="glass"] .context-menu {
+  border-color: var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--glass-lift), var(--glass-pop);
+  backdrop-filter: blur(24px) saturate(1.5);
+}
+:root[data-preset="glass"] .context-menu button {
+  border-radius: 10px;
+}
+:root[data-preset="glass"] .context-menu button:hover {
+  background: var(--accent-soft);
+}
+:root[data-preset="glass"] .settings-tabs {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--sidebar);
+}
+:root[data-preset="glass"] .settings-tabs button {
+  border-radius: 999px;
+}
+:root[data-preset="glass"] .settings-tabs button.active {
+  background: var(--glass-icon-bg);
+  box-shadow: var(--glass-icon-shadow);
+  color: #5a55e0;
+}
+:root[data-preset="glass"] .theme-option {
+  border-color: var(--border);
+  border-radius: 16px;
+  background: var(--input);
+}
+:root[data-preset="glass"] .theme-option[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+:root[data-preset="glass"] .theme-option.light .theme-preview {
+  border-color: #ffffff;
+  background: linear-gradient(135deg, #ffe0ec, #dfe7ff 55%, #dcf4ec);
+}
+:root[data-preset="glass"] .theme-option:is(.light, .system) .theme-preview i {
+  border-color: #ffffffcc;
+  background: #ffffff99;
+}
+:root[data-preset="glass"] .theme-option.dark .theme-preview {
+  border-color: #ffffff1c;
+  background: linear-gradient(135deg, #34266f, #102f4d 55%, #3a1a45);
+}
+:root[data-preset="glass"] .theme-option.dark .theme-preview i {
+  border-color: #ffffff26;
+  background: #ffffff1a;
+}
+:root[data-preset="glass"] .theme-option.system .theme-preview {
+  background: linear-gradient(110deg, #e6e3fb 50%, #1d1a3e 50%);
+}
+:root[data-preset="glass"] .empty-state {
+  border-color: var(--glass-divider);
+  background: var(--card);
+  backdrop-filter: blur(20px);
+}
+:root[data-preset="glass"] .empty-icon {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
