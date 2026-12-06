@@ -2,7 +2,7 @@ import type { BrowserAdapter, OpenMode } from "../types/browser";
 export interface Settings {
   schemaVersion: 1;
   theme: "light" | "dark" | "system";
-  preset: "classic" | "bento";
+  preset: "classic" | "glass" | "bento";
   openMode: OpenMode;
   bookmarkFolderId: string | null;
   showRecentVisits: boolean;
@@ -130,7 +130,7 @@ export function migrateSettings(value: unknown): Settings {
   return {
     schemaVersion: 1,
     theme: pick(data.theme, ["light", "dark", "system"], d.theme),
-    preset: pick(data.preset, ["classic", "bento"], d.preset),
+    preset: pick(data.preset, ["classic", "glass", "bento"], d.preset),
     openMode: pick(data.openMode, ["current", "new", "background"], d.openMode),
     bookmarkFolderId:
       typeof data.bookmarkFolderId === "string" &&

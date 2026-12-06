@@ -94,12 +94,13 @@ export function AppearanceSettings({
       </div>
       <h3>风格</h3>
       <p>
-        经典保持简洁的卡片；撞色拼贴使用粗描边、硬投影和高饱和色块，文件夹会占更大的格子。
+        经典是温润的纸色卡片；雾面玻璃把半透明的磨砂卡片放在柔和的渐变上；撞色拼贴使用粗描边、硬投影和高饱和色块，文件夹会占更大的格子。
       </p>
       <div className="theme-options preset-options">
         {(
           [
             { value: "classic", label: "经典" },
+            { value: "glass", label: "雾面玻璃" },
             { value: "bento", label: "撞色拼贴" },
           ] as const
         ).map(({ value, label }) => (

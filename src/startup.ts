@@ -6,8 +6,9 @@ try {
     (theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches)
       ? "dark"
       : "light";
+  const preset = localStorage.getItem("pinora.preset");
   document.documentElement.dataset.preset =
-    localStorage.getItem("pinora.preset") === "bento" ? "bento" : "classic";
+    preset === "glass" || preset === "bento" ? preset : "classic";
 } catch {
   /* Storage can be disabled. */
 }

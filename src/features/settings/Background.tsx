@@ -30,11 +30,11 @@ export function Background({ settings }: { settings: Settings }) {
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
   }, [bg.type, bg.assetId]);
+  // The default solid color follows the theme and style; a chosen one is kept.
+  const defaultCanvas =
+    bg.color === defaults.background.color && bg.type === "solid";
   const style: CSSProperties = {
-    backgroundColor:
-      bg.color === defaults.background.color && bg.type === "solid"
-        ? "var(--default-canvas)"
-        : bg.color,
+    backgroundColor: defaultCanvas ? "var(--default-canvas)" : bg.color,
     backgroundImage:
       bg.type === "gradient"
         ? `linear-gradient(135deg, ${bg.color}, ${bg.gradientEnd})`
@@ -60,6 +60,7 @@ export function Background({ settings }: { settings: Settings }) {
       <div
         className="wallpaper-layer"
         data-type={bg.type}
+        data-canvas={defaultCanvas ? "default" : "custom"}
         style={style}
         aria-hidden="true"
       />

@@ -158,6 +158,38 @@ test("the bento style switches from settings, persists and keeps arrow keys spat
     );
     await expect.poll(stored).toBe("classic");
     await expect(page.locator(".folder-tile")).toHaveCount(0);
+    // Classic is warm paper; its canvas follows the theme.
+    const canvas = page.locator(".wallpaper-layer");
+    await expect(canvas).toHaveCSS("background-color", "rgb(242, 237, 228)");
+
+    // Glass keeps the classic layout with frosted cards over an aurora.
+    await settings("雾面玻璃");
+    await page.mouse.move(0, 0);
+    await expect(page.locator("html")).toHaveAttribute("data-preset", "glass");
+    await expect.poll(stored).toBe("glass");
+    await expect(page.locator(".folder-tile")).toHaveCount(0);
+    await expect(canvas).toHaveCSS("background-image", /radial-gradient/);
+    await expect(link).toHaveCSS("backdrop-filter", /blur\(20px\)/);
+    await expect(link).toHaveCSS(
+      "background-color",
+      "rgba(255, 255, 255, 0.55)",
+    );
+
+    // The theme stays independent of the style: a dark system turns glass dark.
+    await page.emulateMedia({ colorScheme: "dark" });
+    await settings("跟随系统");
+    await page.mouse.move(0, 0);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.locator("html")).toHaveAttribute("data-preset", "glass");
+    await expect(link).toHaveCSS(
+      "background-color",
+      "rgba(255, 255, 255, 0.06)",
+    );
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("data-preset", "glass");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await settings("经典");
+    await expect(canvas).toHaveCSS("background-color", "rgb(27, 25, 22)");
   } finally {
     await context.close();
   }
