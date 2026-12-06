@@ -4,6 +4,7 @@ import {
   useRef,
   useState,
   type MouseEvent,
+  type ReactNode,
 } from "react";
 import type { Runtime } from "../../app/runtime";
 import type { PopularSite } from "../../types/browser";
@@ -16,9 +17,11 @@ type Status = "loading" | "permission" | "ready" | "error";
 export function TopSites({
   runtime,
   rows = 2,
+  handle,
 }: {
   runtime: Runtime;
   rows?: number;
+  handle?: ReactNode;
 }) {
   const { adapter } = runtime;
   const [entries, setEntries] = useState<PopularSite[]>([]);
@@ -112,6 +115,7 @@ export function TopSites({
     <section className="top-sites" aria-labelledby="top-sites-title">
       <header className="recent-visits-heading">
         <h2 id="top-sites-title">热门网站</h2>
+        {handle}
       </header>
       {adapter.preview ? (
         <div className="recent-visits-state">

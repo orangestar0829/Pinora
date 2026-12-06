@@ -376,6 +376,89 @@ h1 {
   padding: 7px 10px;
   font-size: 10px;
 }
+/* Home sections (bookmarks, recent visits, top sites) can be reordered with
+   the grip beside their heading. The grip stays hidden until the section is
+   hovered, so the resting page looks unchanged. */
+.topbar-right {
+  margin-left: auto;
+}
+.home-section {
+  --section-drop-before: -2px;
+  --section-drop-after: -14px;
+  position: relative;
+}
+.home-section[data-section="bookmarks"]:not(.home-first) {
+  margin-top: 40px;
+  padding-top: 26px;
+  border-top: 1px solid var(--border);
+}
+.home-first > :is(.recent-visits, .top-sites) {
+  margin-top: 0;
+  padding-top: 4px;
+  border-top: 0;
+}
+.section-handle {
+  align-self: center;
+  /* The negative margin keeps the grip from making the heading row taller. */
+  margin: -4px 0;
+  padding: 4px;
+  cursor: grab;
+  touch-action: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.home-section:hover .section-handle,
+.workspace:has(.home-first[data-section="bookmarks"]:hover)
+  .topbar
+  .section-handle,
+.bookmarks-heading:hover .section-handle,
+.section-handle:focus-visible,
+.section-dragging .section-handle {
+  opacity: 1;
+}
+@media (hover: none) {
+  .section-handle {
+    opacity: 0.7;
+  }
+}
+:root.section-sorting,
+:root.section-sorting * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+.section-dragging {
+  outline: 2px dashed var(--accent);
+  outline-offset: 10px;
+  border-radius: 14px;
+}
+.section-dragging > *,
+.workspace:has(.section-dragging[data-section="bookmarks"])
+  .topbar
+  .bookmarks-heading {
+  opacity: 0.45;
+}
+.section-drop-before::before,
+.section-drop-after::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  pointer-events: none;
+}
+.section-drop-before::before {
+  top: calc(var(--section-drop-before) - 2px);
+}
+.home-first.section-drop-before::before {
+  top: -12px;
+}
+.section-drop-after::after {
+  bottom: calc(var(--section-drop-after) - 2px);
+}
 .recent-visits-state p {
   margin: 0;
   color: var(--muted);

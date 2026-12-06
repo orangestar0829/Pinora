@@ -1,4 +1,4 @@
-import type { MouseEvent } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import { Search, Plus, Folder } from "lucide-react";
 import type { BookmarkNode } from "../domain/tree";
 import type { BookmarkAction } from "../features/bookmarks/BookmarkDialogs";
@@ -14,6 +14,7 @@ export function BookmarkSection({
   onAction,
   onError,
   onChooseFolder,
+  heading,
 }: {
   runtime: Runtime;
   ready: boolean;
@@ -22,12 +23,14 @@ export function BookmarkSection({
   onAction: (action: BookmarkAction) => void;
   onError: (message: string) => void;
   onChooseFolder: () => void;
+  heading?: ReactNode;
 }) {
   const { current, searching, results, page, setPage, pageCount } = nav;
   const writable =
     current && !current.readOnly && current.parentId !== undefined;
   return (
     <>
+      {heading}
       <section className="bookmarks-section" aria-labelledby="bookmarks-title">
         {!ready ? (
           <div className="empty-state">

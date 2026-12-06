@@ -91,6 +91,11 @@ test("history grids respect actual columns and keep complete cards focusable", a
     // offscreen entries left in the keyboard tab sequence.
     await page.locator(".recent-visits .tile-main").last().focus();
     await page.keyboard.press("Tab");
+    // The top-sites heading holds its reorder grip before the first card.
+    await expect(
+      page.getByRole("button", { name: "调整「热门网站」的位置" }),
+    ).toBeFocused();
+    await page.keyboard.press("Tab");
     await expect(page.locator(".top-sites .tile-main").first()).toBeFocused();
 
     await page.setViewportSize({ width: 1440, height: 1000 });
