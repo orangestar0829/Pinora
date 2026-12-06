@@ -16,11 +16,12 @@ import {
 import { RecentVisits } from "../features/history/RecentVisits";
 import { TopSites } from "../features/history/TopSites";
 import { SettingsPanel } from "../features/settings/SettingsPanel";
-import { Background } from "../features/settings/Background";
+import { Background, isDefaultCanvas } from "../features/settings/Background";
 import { CustomIconDialog } from "../features/settings/CustomIconDialog";
 import { useFolderNavigation } from "./useFolderNavigation";
 import {
   useDashboardShortcuts,
+  useBackdropAttribute,
   usePresetAttribute,
   useThemeAttribute,
 } from "./useDocumentEffects";
@@ -161,6 +162,7 @@ function Dashboard({ runtime }: { runtime: Runtime }) {
   });
   useThemeAttribute(settings.theme);
   usePresetAttribute(settings.preset);
+  useBackdropAttribute(!isDefaultCanvas(settings.background));
   async function open(node: BookmarkNode, event?: MouseEvent) {
     if (node.folder) navigate(node.id);
     else if (node.url) {

@@ -32,6 +32,11 @@
   --glass-primary-ink: #ffffff;
   --glass-backdrop: #1f1c3a38;
   --glass-pop: 0 30px 70px -28px #2a217080;
+  /* Frosted labels behind page text on a custom background. */
+  --plate-bg: #ffffffe0;
+  --plate-radius: 16px;
+  --plate-shadow: var(--glass-lift), var(--glass-rest);
+  --plate-blur: blur(18px) saturate(1.4);
   color: var(--ink);
   background: var(--page-bg);
   font-family:
@@ -74,6 +79,19 @@
   --glass-primary-ink: #ffffff;
   --glass-backdrop: #05041080;
   --glass-pop: 0 30px 70px -24px #000000e6;
+  --plate-bg: #17152ee0;
+}
+/* The aurora is always soft, but a custom background can be bright where the
+   text is light or dark where it is dark: cards and fields frost thicker. */
+:root[data-preset="glass"][data-backdrop="custom"] {
+  --card: #ffffffc7;
+  --input: #ffffffc7;
+  --glass-card-hover: #ffffffe0;
+}
+:root[data-preset="glass"][data-backdrop="custom"][data-theme="dark"] {
+  --card: #17152ec7;
+  --input: #17152ec7;
+  --glass-card-hover: #221f42d9;
 }
 :root[data-preset="glass"] ::selection {
   background: var(--accent-soft);
@@ -95,6 +113,7 @@
   letter-spacing: -0.01em;
 }
 :root[data-preset="glass"] .search {
+  height: 42px;
   padding: 10px 10px 10px 16px;
   border-color: var(--border);
   border-radius: 999px;
@@ -120,6 +139,18 @@
 :root[data-preset="glass"] .icon-button:hover {
   background: var(--accent-soft);
   color: var(--accent);
+}
+/* The settings button rests as a round twin of the search field. */
+:root[data-preset="glass"] .topbar-right {
+  gap: 12px;
+}
+:root[data-preset="glass"] .settings-trigger {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--border);
+  background: var(--input);
+  box-shadow: var(--glass-lift), var(--glass-rest);
+  backdrop-filter: blur(18px) saturate(1.4);
 }
 :root[data-preset="glass"] .bookmark-tile {
   border-color: var(--border);

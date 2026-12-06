@@ -18,6 +18,13 @@ export function usePresetAttribute(preset: Settings["preset"]) {
     document.documentElement.dataset.preset = preset;
   }, [preset]);
 }
+// A custom background can be any brightness, so the styles put a plate behind
+// text that sits straight on the page (see app.css).
+export function useBackdropAttribute(custom: boolean) {
+  useEffect(() => {
+    document.documentElement.dataset.backdrop = custom ? "custom" : "default";
+  }, [custom]);
+}
 // Ctrl/Cmd+F focuses search; Escape clears the query, then walks up a folder.
 export function useDashboardShortcuts({
   searchRef,

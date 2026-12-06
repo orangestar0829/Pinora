@@ -221,7 +221,7 @@ test("home sections reorder by dragging, persist, and keep hidden slots", async 
     };
 
     await test.step("a hidden section keeps its slot and returns there", async () => {
-      await toggle("历史记录", false);
+      await toggle("最近访问", false);
       await expect.poll(() => sectionOrder(page)).toEqual(["top", "bookmarks"]);
       await dragSection(page, "书签", top(page, "top"));
       await expect.poll(() => sectionOrder(page)).toEqual(["bookmarks", "top"]);
@@ -230,7 +230,7 @@ test("home sections reorder by dragging, persist, and keep hidden slots", async 
         .toEqual(["bookmarks", "top", "recent"]);
       await expect(page.locator(".topbar #bookmarks-title")).toHaveCount(1);
       await expect(page.locator(".topbar > *")).toHaveCount(2);
-      await toggle("历史记录", true);
+      await toggle("最近访问", true);
       await expect
         .poll(() => sectionOrder(page))
         .toEqual(["bookmarks", "top", "recent"]);

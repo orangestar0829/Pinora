@@ -1,6 +1,13 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { defaults, type Settings } from "../../storage/settings";
 import { assetStore } from "../../storage/assets";
+
+// The default solid color follows the theme and style; a chosen color, a
+// gradient or an image is the user's own and can be any brightness.
+export function isDefaultCanvas(bg: Settings["background"]) {
+  return bg.type === "solid" && bg.color === defaults.background.color;
+}
+
 export function Background({ settings }: { settings: Settings }) {
   const bg = settings.background;
   const [url, setUrl] = useState<string>();
@@ -30,9 +37,7 @@ export function Background({ settings }: { settings: Settings }) {
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
   }, [bg.type, bg.assetId]);
-  // The default solid color follows the theme and style; a chosen one is kept.
-  const defaultCanvas =
-    bg.color === defaults.background.color && bg.type === "solid";
+  const defaultCanvas = isDefaultCanvas(bg);
   const style: CSSProperties = {
     backgroundColor: defaultCanvas ? "var(--default-canvas)" : bg.color,
     backgroundImage:

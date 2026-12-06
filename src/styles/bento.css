@@ -32,6 +32,12 @@
   --b-backdrop: #14141466;
   --b-border: 2.5px solid var(--b-line);
   --b-shadow: 5px 5px 0 var(--b-shade);
+  /* A sticker behind page text on a custom background. */
+  --plate-bg: var(--b-card);
+  --plate-border: var(--b-border);
+  --plate-radius: 14px;
+  --plate-shadow: var(--b-lift), var(--b-shadow);
+  --plate-blur: none;
   --ink: var(--b-ink);
   --muted: var(--b-muted);
   --surface: var(--b-card);

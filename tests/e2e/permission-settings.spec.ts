@@ -91,7 +91,7 @@ async function openSettings(page: Page) {
 
 function row(page: Page, kind: PermissionKind) {
   return page.locator(".content-setting").filter({
-    hasText: kind === "history" ? "历史记录" : "热门网站",
+    hasText: kind === "history" ? "最近访问" : "热门网站",
   });
 }
 

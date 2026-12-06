@@ -10,8 +10,8 @@ import {
 const contentSections = [
   {
     kind: "history",
-    label: "历史记录",
-    hint: "显示最近访问的网页，仅在本机读取。",
+    label: "最近访问",
+    hint: "显示最近打开过的网页，仅在本机读取。",
     show: "showRecentVisits",
     rows: "recentVisitsRows",
   },
@@ -44,7 +44,7 @@ export function LayoutSettings({
   return (
     <section className="settings-section">
       <h3>主页内容</h3>
-      <p>选择是否展示浏览器中的历史记录和热门网站，并设置每项占用的行数。</p>
+      <p>选择是否在主页展示最近访问和热门网站，并设置每项占用的行数。</p>
       {contentSections.map(({ kind, label, hint, show, rows }) => {
         const permission = permissions[kind];
         return (
