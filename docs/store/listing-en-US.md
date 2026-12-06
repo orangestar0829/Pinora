@@ -22,9 +22,9 @@ There are no ads, telemetry or analytics. Pinora does not upload bookmarks, brow
 
 The interface is in Simplified Chinese. This extension replaces your new tab page. Firefox uses fallback site icons and supports uploaded custom icons. Deleting a bookmark changes the browser's original bookmark data, so please pay attention to confirmation prompts.
 
-## Version 0.0.2 release notes
+## Version 0.0.3 release notes
 
-Adds recent visits, top sites and desktop Firefox support, with separate optional permissions, visibility controls and row settings. Improves home folder selection, settings synchronization and local image management.
+Adds warm paper, frosted glass and colorful collage styles, draggable home section ordering, and improved readability on custom backgrounds.
 
 ## Links
 

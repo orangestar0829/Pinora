@@ -1,4 +1,4 @@
-# Pinora 0.0.2 UI contract
+# Pinora 0.0.3 UI contract
 
 The UI is implemented in `src/app/**`, `src/components/**`, `src/features/**` and `src/styles/**`. All browser calls MUST remain under `src/browser/**`. Synthetic fixtures are restricted to explicit preview mode and isolated test profiles. No real user bookmark fixtures are seeded. Optional `history` and `topSites` permissions are requested through explicit clicks in Settings → Layout → Home content. No remote requests.
 

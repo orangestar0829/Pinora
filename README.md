@@ -1,4 +1,4 @@
-# Pinora 0.0.2
+# Pinora 0.0.3
 
 以浏览器原生书签为中心的本地新标签页扩展，适用于 Chrome、Edge 和桌面版 Firefox。无需账户，无广告、无遥测。
 
@@ -88,7 +88,7 @@ npm run package:firefox
 
 ### 商店提交材料
 
-运行 `npm.cmd run package:submission`，再运行 `node scripts/capture-store-assets.mjs`，生成 `artifacts/submission/Pinora-0.0.2/`：包括 Edge ZIP、Firefox XPI、审核源码 ZIP、构建说明、商店文案、权限用途、审核备注、图标和 1280×800 截图。素材脚本使用安装在本机的 Edge 和独立测试档案。
+运行 `npm.cmd run package:submission`，再运行 `node scripts/capture-store-assets.mjs`，生成 `artifacts/submission/Pinora-0.0.3/`：包括 Edge ZIP、Firefox XPI、审核源码 ZIP、构建说明、商店文案、权限用途、审核备注、图标和 1280×800 截图。素材脚本使用安装在本机的 Edge 和独立测试档案。
 
 上传文件、公开隐私链接和表单填写说明见[商店提交指南](docs/store/README.md)。Firefox XPI 需由 Mozilla 签名后才能正式分发；源码包与对应 XPI 一同提交审核。
 
