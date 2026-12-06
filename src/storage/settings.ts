@@ -1,4 +1,5 @@
 import type { BrowserAdapter, OpenMode } from "../types/browser";
+import { normalizeSectionOrder, type SectionId } from "../domain/sections";
 export interface Settings {
   schemaVersion: 1;
   theme: "light" | "dark" | "system";
@@ -9,6 +10,7 @@ export interface Settings {
   recentVisitsRows: number;
   showTopSites: boolean;
   topSitesRows: number;
+  sectionOrder: SectionId[];
   layout: {
     tileSize: number;
     iconSize: number;
@@ -42,6 +44,7 @@ export const defaults: Settings = {
   recentVisitsRows: 2,
   showTopSites: false,
   topSitesRows: 2,
+  sectionOrder: ["bookmarks", "recent", "top"],
   layout: {
     tileSize: 148,
     iconSize: 40,
@@ -147,6 +150,7 @@ export function migrateSettings(value: unknown): Settings {
         ? data.showTopSites
         : d.showTopSites,
     topSitesRows: integer(data.topSitesRows, 1, 4, d.topSitesRows),
+    sectionOrder: normalizeSectionOrder(data.sectionOrder),
     layout: {
       tileSize: number(l.tileSize, 96, 240, d.layout.tileSize),
       iconSize: number(l.iconSize, 20, 96, d.layout.iconSize),

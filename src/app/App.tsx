@@ -24,9 +24,11 @@ import {
   usePresetAttribute,
   useThemeAttribute,
 } from "./useDocumentEffects";
-import { Topbar } from "./Topbar";
+import { BookmarksHeading, Topbar } from "./Topbar";
 import { Notices, RecoveryDialog } from "./Notices";
 import { BookmarkSection } from "./BookmarkSection";
+import { moveSection, type SectionId } from "../domain/sections";
+import { SectionHandle, useSectionDrag } from "./useSectionDrag";
 
 export function App() {
   const [runtime] = useState(() => {
@@ -78,6 +80,50 @@ function Dashboard({ runtime }: { runtime: Runtime }) {
   const closeIcon = useCallback(() => setIconNode(undefined), []);
   const nav = useFolderNavigation(tree, settings.bookmarkFolderId);
   const { rootId, currentId, current, navigate, searching } = nav;
+  // Shown immediately while the new order is being saved.
+  const [pendingOrder, setPendingOrder] = useState<SectionId[]>();
+  const orderRequest = useRef(0);
+  const order = pendingOrder ?? settings.sectionOrder;
+  // History sections only appear on the root folder outside a search.
+  const home = ready && !!current && currentId === rootId && !searching;
+  const visible = order.filter(
+    (id) =>
+      id === "bookmarks" ||
+      (home &&
+        (id === "recent" ? settings.showRecentVisits : settings.showTopSites)),
+  );
+  const moveTo = (id: SectionId, index: number) => {
+    const shown = visible;
+    const request = ++orderRequest.current;
+    setPendingOrder(moveSection(order, shown, id, index));
+    runtime.settings
+      .update((draft) => {
+        draft.sectionOrder = moveSection(draft.sectionOrder, shown, id, index);
+      })
+      .catch((reason) => setError(String(reason)))
+      .finally(() => {
+        if (request === orderRequest.current) setPendingOrder(undefined);
+      });
+  };
+  const drag = useSectionDrag(visible, moveTo);
+  const handle = (id: SectionId) =>
+    visible.length > 1 ? <SectionHandle id={id} drag={drag} /> : null;
+  const bookmarksFirst = visible[0] === "bookmarks";
+  const bookmarksHeading = (
+    <BookmarksHeading
+      parentId={nav.parentId}
+      navigate={navigate}
+      handle={handle("bookmarks")}
+    />
+  );
+  // Where the dragged section would land: before a section, or after the last.
+  const others = visible.filter((id) => id !== drag.dragging);
+  const dropOn =
+    drag.target === undefined
+      ? undefined
+      : drag.target < others.length
+        ? { id: others[drag.target], edge: "before" }
+        : { id: others[others.length - 1], edge: "after" };
   useEffect(() => {
     const listener = (event: Event) => {
       const node = runtime.bookmarks.tree.nodes.get(
@@ -159,8 +205,7 @@ function Dashboard({ runtime }: { runtime: Runtime }) {
       <Background settings={settings} />
       <div className="workspace">
         <Topbar
-          parentId={nav.parentId}
-          navigate={navigate}
+          heading={bookmarksFirst ? bookmarksHeading : null}
           query={nav.query}
           setQuery={nav.setQuery}
           searchRef={searchRef}
@@ -176,28 +221,48 @@ function Dashboard({ runtime }: { runtime: Runtime }) {
           <h1 className="sr-only">
             {searching ? "书签搜索结果" : current?.title || "我的书签"}
           </h1>
-          <BookmarkSection
-            runtime={runtime}
-            ready={ready}
-            nav={nav}
-            onOpen={open}
-            onAction={setAction}
-            onError={setError}
-            onChooseFolder={() => setSettingsOpen(true)}
-          />
-          {ready && current && currentId === rootId && !searching && (
-            <>
-              {settings.showRecentVisits && (
+          {visible.map((id, index) => (
+            <div
+              key={id}
+              data-section={id}
+              className={[
+                "home-section",
+                index === 0 && "home-first",
+                drag.dragging === id && "section-dragging",
+                dropOn?.id === id && `section-drop-${dropOn.edge}`,
+              ]
+                .filter(Boolean)
+                .join(" ")}
+            >
+              {id === "bookmarks" ? (
+                <BookmarkSection
+                  runtime={runtime}
+                  ready={ready}
+                  nav={nav}
+                  onOpen={open}
+                  onAction={setAction}
+                  onError={setError}
+                  onChooseFolder={() => setSettingsOpen(true)}
+                  heading={bookmarksFirst ? undefined : bookmarksHeading}
+                />
+              ) : id === "recent" ? (
                 <RecentVisits
                   runtime={runtime}
                   rows={settings.recentVisitsRows}
+                  handle={handle(id)}
+                />
+              ) : (
+                <TopSites
+                  runtime={runtime}
+                  rows={settings.topSitesRows}
+                  handle={handle(id)}
                 />
               )}
-              {settings.showTopSites && (
-                <TopSites runtime={runtime} rows={settings.topSitesRows} />
-              )}
-            </>
-          )}
+            </div>
+          ))}
+          <p className="sr-only" role="status">
+            {drag.announcement}
+          </p>
         </main>
       </div>
       {recoveryOpen && (

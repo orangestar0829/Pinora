@@ -165,7 +165,9 @@
   border-radius: 999px;
   background: var(--surface);
 }
-:root[data-preset="glass"] :is(.recent-visits, .top-sites) {
+:root[data-preset="glass"] :is(.recent-visits, .top-sites),
+:root[data-preset="glass"]
+  .home-section[data-section="bookmarks"]:not(.home-first) {
   border-top-color: var(--glass-divider);
 }
 :root[data-preset="glass"]

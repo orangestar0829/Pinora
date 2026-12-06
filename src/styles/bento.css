@@ -366,6 +366,52 @@
   border-radius: 50%;
 }
 
+/* Section reordering: bookmarks stay an open grid when moved below a panel,
+   panels lose their top gap when they lead, and the grip, drag outline and
+   drop bar use the same thick lines as the rest of the style. */
+:root[data-preset="bento"] .home-section {
+  --section-drop-before: -15px;
+  --section-drop-after: -16px;
+}
+:root[data-preset="bento"]
+  .home-section[data-section="bookmarks"]:not(.home-first) {
+  margin-top: 30px;
+  padding-top: 0;
+  border-top: 0;
+}
+:root[data-preset="bento"]
+  .home-section[data-section="bookmarks"]:not(.home-first)
+  .bookmarks-heading {
+  margin-bottom: 16px;
+}
+:root[data-preset="bento"] .home-first > :is(.recent-visits, .top-sites) {
+  margin-top: 4px;
+}
+:root[data-preset="bento"] .section-handle {
+  margin: -5px 0;
+  padding: 3px;
+  border: 2px solid var(--b-line);
+  border-radius: 9px;
+  background: var(--b-card);
+  color: var(--b-ink);
+}
+:root[data-preset="bento"] .section-handle:hover {
+  background: var(--b-yellow);
+  color: var(--b-on-tone);
+}
+:root[data-preset="bento"] .section-dragging {
+  outline: 3px dashed var(--b-line-strong);
+  outline-offset: 8px;
+  border-radius: 22px;
+}
+:root[data-preset="bento"] .section-drop-before::before,
+:root[data-preset="bento"] .section-drop-after::after {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--b-ink);
+  box-shadow: 0 0 0 3px var(--b-yellow);
+}
+
 /* Shared controls */
 :root[data-preset="bento"] .empty-state {
   border: 2.5px dashed var(--b-line);

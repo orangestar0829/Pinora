@@ -1,16 +1,44 @@
-import type { RefObject } from "react";
+import type { ReactNode, RefObject } from "react";
 import { ArrowLeft, Search, Settings, X } from "lucide-react";
 
-export function Topbar({
+// The bookmarks heading sits in the top bar while bookmarks are the first
+// section, and moves down with the bookmarks when another section is above.
+export function BookmarksHeading({
   parentId,
   navigate,
+  handle,
+}: {
+  parentId: string | undefined;
+  navigate: (id: string) => void;
+  handle?: ReactNode;
+}) {
+  return (
+    <div className="recent-visits-heading bookmarks-heading">
+      <h2 id="bookmarks-title">书签</h2>
+      {handle}
+      {parentId && (
+        <button
+          className="button parent-folder"
+          onClick={() => navigate(parentId)}
+          aria-label="返回上级"
+          title="返回上级"
+        >
+          <ArrowLeft size={15} />
+          <span>返回上级</span>
+        </button>
+      )}
+    </div>
+  );
+}
+
+export function Topbar({
+  heading,
   query,
   setQuery,
   searchRef,
   onOpenSettings,
 }: {
-  parentId: string | undefined;
-  navigate: (id: string) => void;
+  heading: ReactNode;
   query: string;
   setQuery: (query: string) => void;
   searchRef: RefObject<HTMLInputElement | null>;
@@ -18,20 +46,7 @@ export function Topbar({
 }) {
   return (
     <header className="topbar">
-      <div className="recent-visits-heading bookmarks-heading">
-        <h2 id="bookmarks-title">书签</h2>
-        {parentId && (
-          <button
-            className="button parent-folder"
-            onClick={() => navigate(parentId)}
-            aria-label="返回上级"
-            title="返回上级"
-          >
-            <ArrowLeft size={15} />
-            <span>返回上级</span>
-          </button>
-        )}
-      </div>
+      {heading}
       <div className="topbar-right">
         <label className="search">
           <Search size={17} />

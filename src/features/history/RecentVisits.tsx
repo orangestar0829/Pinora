@@ -4,6 +4,7 @@ import {
   useRef,
   useState,
   type MouseEvent,
+  type ReactNode,
 } from "react";
 import type { Runtime } from "../../app/runtime";
 import type { RecentVisit } from "../../types/browser";
@@ -16,9 +17,11 @@ type Status = "loading" | "permission" | "denied" | "ready" | "error";
 export function RecentVisits({
   runtime,
   rows = 2,
+  handle,
 }: {
   runtime: Runtime;
   rows?: number;
+  handle?: ReactNode;
 }) {
   const { adapter } = runtime;
   const [entries, setEntries] = useState<RecentVisit[]>([]);
@@ -128,6 +131,7 @@ export function RecentVisits({
     <section className="recent-visits" aria-labelledby="recent-visits-title">
       <header className="recent-visits-heading">
         <h2 id="recent-visits-title">最近访问</h2>
+        {handle}
       </header>
       {adapter.preview ? (
         <div className="recent-visits-state">

@@ -385,3 +385,30 @@ test("style preset defaults to classic, accepts glass and bento and leaves a sta
   expect(localStorage.getItem("pinora.preset")).toBe("glass");
   service.stop();
 });
+test("home section order defaults for old settings and survives a reload", async () => {
+  expect(migrateSettings({ schemaVersion: 1 }).sectionOrder).toEqual([
+    "bookmarks",
+    "recent",
+    "top",
+  ]);
+  expect(
+    migrateSettings({ sectionOrder: ["top", "nope", "top"] }).sectionOrder,
+  ).toEqual(["top", "bookmarks", "recent"]);
+  localStorage.clear();
+  const adapter = createPreviewAdapter();
+  const service = new SettingsService(adapter);
+  await service.start();
+  await service.update((draft) => {
+    draft.sectionOrder = ["recent", "bookmarks", "top"];
+    draft.showTopSites = false;
+  });
+  await service.refresh();
+  expect(service.value.sectionOrder).toEqual(["recent", "bookmarks", "top"]);
+  // Hiding a section never drops it from the stored order.
+  expect(await adapter.read("pinora.settings")).toMatchObject({
+    sectionOrder: ["recent", "bookmarks", "top"],
+    showTopSites: false,
+  });
+  expect(defaults.sectionOrder).toEqual(["bookmarks", "recent", "top"]);
+  service.stop();
+});
