@@ -65,7 +65,7 @@ Archive timestamps may differ; the unpacked runtime files should match. Please c
 
 ## Runtime dependencies and license notices
 
-React, React DOM, Scheduler and Lucide are bundled from the locked npm dependencies. Notices are in public/THIRD_PARTY_NOTICES.md and public/licenses/ and are copied into the install package. The original Pinora code remains all rights reserved unless the owner selects a different license.
+React, React DOM, Scheduler and Lucide are bundled from the locked npm dependencies. Notices are in public/THIRD_PARTY_NOTICES.md and public/licenses/ and are copied into the install package. Pinora's own code is released under the MIT License; see LICENSE.
 "@
     [IO.File]::WriteAllText((Join-Path $bundle 'BUILDING.md'), $buildInstructions, [Text.UTF8Encoding]::new($false))
 
@@ -79,8 +79,11 @@ React, React DOM, Scheduler and Lucide are bundled from the locked npm dependenc
         foreach ($directory in @('src', 'public', 'scripts', 'tests', 'docs/store')) {
             $sourceFiles += Get-ChildItem -LiteralPath (Join-Path $projectDirectory $directory) -File -Recurse
         }
-        foreach ($name in @('package.json', 'package-lock.json', 'tsconfig.json', 'vite.config.ts', 'eslint.config.js', 'playwright.config.ts', 'index.html', 'README.md')) {
+        foreach ($name in @('package.json', 'package-lock.json', 'tsconfig.json', 'vite.config.ts', 'eslint.config.js', 'playwright.config.ts', 'index.html', 'README.md', 'LICENSE')) {
             $sourceFiles += Get-Item -LiteralPath (Join-Path $projectDirectory $name)
+        }
+        foreach ($name in @('pinora-light.png', 'pinora-dark.png', 'pinora-settings.png', 'pinora-glass.png', 'pinora-bento.png')) {
+            $sourceFiles += Get-Item -LiteralPath (Join-Path $projectDirectory "artifacts/$name")
         }
         foreach ($file in $sourceFiles) {
             $relativePath = $file.FullName.Substring($projectDirectory.Length + 1).Replace('\', '/')

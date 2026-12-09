@@ -1,102 +1,188 @@
-# Pinora 0.0.3
+<p align="center">
+  <img src="public/icons/icon-128.png" width="96" height="96" alt="Pinora 图标">
+</p>
 
-以浏览器原生书签为中心的本地新标签页扩展，适用于 Chrome、Edge 和桌面版 Firefox。无需账户，无广告、无遥测。
+<h1 align="center">Pinora</h1>
 
-![Pinora 浅色界面](artifacts/pinora-light.png)
+<p align="center">
+  把浏览器书签变成日常使用的新标签页。<br>
+  直接读取和整理浏览器原生书签，适用于 Chrome、Edge 和桌面版 Firefox。无需账户，无广告、无遥测。
+</p>
 
-## 使用
+<p align="center">
+  <a href="https://addons.mozilla.org/firefox/addon/pinora/"><img src="https://img.shields.io/amo/v/pinora?label=Firefox%20%E5%95%86%E5%BA%97&logo=firefoxbrowser&logoColor=white" alt="Firefox 商店"></a>
+  <a href="https://github.com/orangestar0829/Pinora/releases/latest"><img src="https://img.shields.io/github/package-json/v/orangestar0829/Pinora?label=%E7%89%88%E6%9C%AC" alt="版本"></a>
+  <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge%20%7C%20Firefox%20140%2B-supported-4c8bf5" alt="支持 Chrome、Edge、Firefox 140+">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT 许可证"></a>
+</p>
 
-- **书签首页**：在「外观与设置 → 外观 → 书签文件夹」选择首页目录。支持子文件夹导航、返回上级和目录范围内搜索。
-- **紧凑布局**：“书签”标题、搜索框与设置按钮同排，卡片紧接下方；不显示数量与整理工具栏。设置按钮常显圆形底板，与搜索框同高。
-- **书签管理**：右键菜单可编辑、删除、移动书签和设置图标，也可重命名或删除已有文件夹；支持同目录拖拽排序和拖入文件夹。修改直接作用于浏览器书签。
-- **新增书签**：使用浏览器原生收藏入口或书签管理器；空文件夹仍提供“添加第一个书签”。
-- **最近访问与热门网站**：在「外观与设置 → 布局 → 主页内容」分别设置显隐、展示 1–4 行，并获取相应权限。最近访问读取浏览器的历史记录；热门网站来自浏览器的常访网站列表。两个区域默认显示在首页书签下方，搜索或进入子文件夹时隐藏。
-- **首页区域排序**：「书签」「最近访问」「热门网站」三个区域可整体上下拖动调整顺序。鼠标移到区域上时，标题旁会出现拖动手柄；也可以用 Tab 聚焦手柄后按 ↑／↓ 键。顺序自动保存，刷新后保持；隐藏的区域保留原位置，重新显示时回到原处。
-- **外观自定义**：浅色、深色、跟随系统；调整卡片、图标、间距、圆角、文字及内容宽度；使用纯色、渐变或本地壁纸，并设置适配方式、模糊、亮度和遮罩。使用自定义颜色、渐变或壁纸时，直接压在背景上的标题和提示文字会自动加上与当前风格一致的衬底，保证可读。
+<p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
 
-Ctrl / Cmd + F 搜索；方向键移动卡片焦点；Enter 打开；F2 编辑；Delete 打开删除确认；Esc 关闭弹窗或返回上层。中键或 Ctrl / Cmd 点击在后台打开，Shift 点击在新标签页打开。
+![Pinora 雾面玻璃风格](artifacts/pinora-glass.png)
 
-## 安装到 Chrome / Edge
+还有更多风格和深色模式，点击图片查看大图：
 
-1. 从 GitHub 仓库的 Releases 页面下载最新的 `Pinora-<版本>.zip`，解压到一个固定目录。
+| 经典暖纸 | 撞色拼贴 | 深色模式 |
+| :---: | :---: | :---: |
+| <a href="artifacts/pinora-light.png"><img src="artifacts/pinora-light.png" alt="经典暖纸风格"></a> | <a href="artifacts/pinora-bento.png"><img src="artifacts/pinora-bento.png" alt="撞色拼贴风格"></a> | <a href="artifacts/pinora-dark.png"><img src="artifacts/pinora-dark.png" alt="经典风格的深色模式"></a> |
+
+也可查看[外观设置](artifacts/pinora-settings.png)。截图中的书签为隔离测试配置文件里的合成样例，图标通过自定义图标功能上传。
+
+## 能做什么
+
+- **整理原生书签**：选择首页书签文件夹，浏览子文件夹、搜索、编辑、移动和删除书签，拖拽调整顺序或移入文件夹，也能自定义图标。
+- **按需展示常用网页**：可选开启最近访问、热门网站，分别设置展示行数，并调整首页各区域的顺序。
+- **调整外观**：经典、雾面玻璃、撞色拼贴三种风格，支持浅色、深色和跟随系统；可调整卡片布局，使用纯色、渐变或本地壁纸。
+- **数据留在本机**：设置、图标和壁纸保存在本地；不上传书签或访问记录，不调用第三方图标服务。
+
+## 安装
+
+### Chrome / Edge
+
+1. 从 [Releases 页面](https://github.com/orangestar0829/Pinora/releases/latest)下载最新的 `Pinora-<版本>.zip`，解压到一个固定目录。
 2. 打开 `chrome://extensions` 或 `edge://extensions`，开启“开发者模式”。
 3. 选择“加载已解压的扩展”，选中解压后的目录。
 4. 新建标签页，在设置中选择要展示的书签文件夹。
 
-升级时下载新版本覆盖解压目录，在扩展管理页点击“重新加载”，再刷新已打开的新标签页。
+升级时，用新版本覆盖原目录，在扩展管理页点击“重新加载”，再刷新已打开的新标签页。保留解压目录，浏览器运行时仍会读取其中的文件。
 
-## 安装到 Firefox
+如果从源码运行，按下方[本地开发](#本地开发)步骤构建，再加载 `dist/` 目录，无需打包。
 
-桌面版 Firefox 140 或更新版本可使用 Firefox 专用的 `.xpi` 文件。本地运行 `npm run package:firefox`，生成 `artifacts/Pinora-<版本>-firefox.xpi`。该命令生成的是未签名包，按以下步骤临时安装：
+### Firefox
 
-1. 打开 `about:debugging#/runtime/this-firefox`。
-2. 点击“临时载入附加组件”，选择 `.xpi` 文件，无需解压。
-3. 打开新标签页。在 Firefox 询问是否保留新标签页更改时，选择保留。
+支持桌面版 Firefox 140 或更新版本。
 
-临时安装在重启 Firefox 后失效。要长期安装，可在 [Mozilla 附加组件平台](https://addons.mozilla.org/developers/addon/submit/)选择 **On your own（自行分发）**，申请非公开签名。提交 `.xpi` 时还需提供源码压缩包、依赖锁文件和构建说明，详见[官方提交流程](https://extensionworkshop.com/documentation/publish/submitting-an-add-on/#self-distribution)。
+1. 打开 [Firefox 附加组件商店里的 Pinora](https://addons.mozilla.org/firefox/addon/pinora/)，点击“添加到 Firefox”。
+2. 打开新标签页。在 Firefox 询问是否保留新标签页更改时，选择保留。
+3. 在设置中选择要展示的书签文件夹。
 
-下载签名后的 `.xpi`，打开 `about:addons`，从齿轮菜单选择“从文件安装附加组件”进行安装。签名包在重启后仍会保留。
+商店版由 Firefox 自动更新，无需手动下载新版本。
 
 Firefox 没有 Chromium 的本地网站图标接口，因此默认显示占位图标，自定义图标仍可使用。
+
+## 日常使用
+
+### 书签与搜索
+
+在「外观与设置 → 外观 → 书签文件夹」选择首页目录。首页和搜索仅展示该目录及其子文件夹的内容，可进入子文件夹并返回上级。
+
+- 右键书签可编辑、删除、移动或设置图标；右键已有文件夹可重命名或删除。
+- 拖拽书签可在同目录内排序，也可拖入文件夹。
+- 新增书签使用浏览器原生收藏入口或书签管理器；空文件夹也提供“添加第一个书签”。
+
+**书签修改直接作用于浏览器原生数据。** 删除非空文件夹需要确认；浏览器自身的书签同步仍由浏览器管理。
+
+### 最近访问与热门网站
+
+在「外观与设置 → 布局 → 主页内容」分别获取权限、控制显隐，并设置展示 **1–4 行**。最近访问读取浏览器历史记录，热门网站读取浏览器的常访网站列表。
+
+两个区域默认位于首页书签下方，搜索或进入子文件夹时隐藏。鼠标移到区域上，拖动标题旁的手柄可调整「书签」「最近访问」「热门网站」的顺序；也可用 Tab 聚焦手柄后按 ↑ / ↓。顺序自动保存，隐藏的区域在重新显示时保留原位置。
+
+### 外观与布局
+
+在「外观与设置」中选择风格和主题，调整卡片尺寸、图标大小、间距、圆角、文字及内容宽度。首页采用紧凑布局，书签标题、搜索框和设置按钮同排，卡片紧接下方。
+
+背景支持纯色、渐变和本地壁纸，可设置适配方式、模糊、亮度和遮罩。使用自定义背景时，背景上的标题和提示文字会加上与当前风格一致的衬底。设置变更会同步到同一浏览器配置文件中已打开的新标签页。
+
+### 快捷操作
+
+| 按键 | 作用 |
+| --- | --- |
+| `Ctrl / Cmd + F` | 搜索 |
+| 方向键 | 在卡片之间移动焦点 |
+| `Enter` | 打开选中的书签或文件夹 |
+| `F2` | 编辑选中的书签或文件夹 |
+| `Delete` | 打开删除确认 |
+| `Esc` | 关闭弹窗或返回上层 |
+| 中键，或 `Ctrl / Cmd + 点击` | 在后台标签页打开 |
+| `Shift + 点击` | 在新标签页打开 |
 
 ## 数据与权限
 
 基础权限为 `bookmarks` 和 `storage`，分别用于原生书签和本地设置。Chrome／Edge 另用 `favicon` 读取浏览器本地网站图标。可选权限 `history`、`topSites` 仅在设置中点击授权后获取，分别用于最近访问和热门网站；未授权不读取，撤销权限后清空对应显示。
 
-Pinora 不上传书签、历史记录或常访网站列表。设置、自定义图标和壁纸仅保存在本机；历史记录和热门网站只读取到页面内存，不另行持久化。浏览器自身启用的书签同步仍由浏览器管理。设置变更会同步到同一浏览器配置文件中已打开的新标签页。
+设置、自定义图标和壁纸仅保存在本机；历史记录和热门网站只读取到页面内存，不另行持久化或上传。完整说明见[隐私说明](public/privacy.md)。
 
-删除书签会影响浏览器原生数据，删除非空文件夹需要确认。完整说明见[隐私说明](public/privacy.md)。
+## 常见问题
 
-## 开发与验证
+**为什么有些网站显示占位图标？**
 
-需要 Node.js 22+。在项目目录执行：
+Chrome／Edge 读取的是浏览器本地缓存的网站图标，没访问过的网站可能还没有缓存，访问一次后通常就会出现。Firefox 没有这个接口，默认都显示占位图标。两种情况都可以右键书签选择“自定义图标”，上传自己的图片。
+
+**删除的书签能找回吗？**
+
+Pinora 没有撤销功能，删除会直接作用于浏览器书签。大量整理前，建议先在浏览器的书签管理器里导出一份备份。
+
+**换电脑或换浏览器后，设置会跟着走吗？**
+
+书签本身由浏览器同步，登录同一账号即可。Pinora 的设置、自定义图标和壁纸只保存在本机，不会同步，需要在新设备上重新设置。
+
+**卸载 Pinora 后书签还在吗？**
+
+在。Pinora 读写的是浏览器自己的书签，卸载只会清除 Pinora 自己的设置、图标和壁纸。
+
+**装好后新标签页没有变成 Pinora？**
+
+浏览器询问是否保留新标签页更改时，要选择保留。如果还装了其他接管新标签页的扩展，只有一个会生效，先停用其他的。
+
+**Chrome／Edge 版能删除解压后的目录吗？**
+
+不能。以“加载已解压的扩展”安装时，浏览器每次运行都从这个目录读取文件，删除后扩展就无法使用。
+
+## 本地开发
+
+需要 **Node.js 22+**。在项目目录安装依赖并构建：
 
 ```powershell
 npm ci
-npm run check
-npx playwright install chromium
-npm run test:e2e
+npm run build
 ```
 
-`npm run check` 执行类型检查、Lint、单元测试和生产构建，输出到 `dist`。E2E 使用已构建的 `dist` 和独立测试配置文件；修改源码后先构建。验证结果和限制见[验证记录](docs/validation.md)。
+产物位于 `dist/`。在 Chrome / Edge 扩展管理页开启“开发者模式”，通过“加载已解压的扩展”选择该目录，即可使用真实浏览器书签。修改源码后重新执行 `npm run build`，再重新加载扩展并刷新新标签页。Firefox 的调试方式见下方[在 Firefox 中调试](#在-firefox-中调试)。
 
-### 本地调试
-
-Chrome／Edge 本地开发无需打包：在扩展管理页开启“开发者模式”，通过“加载已解压的扩展”选择项目的 `dist` 目录。保留这个目录，浏览器运行时仍会读取其中的文件。修改源码后执行 `npm run build`，再在扩展管理页点击“重新加载”并刷新新标签页。Firefox 使用上面的专用包安装流程。
+### 界面预览
 
 ```powershell
 npm run dev
 ```
 
-打开[开发预览](http://127.0.0.1:5173/?preview=1)。预览使用明确标识的合成书签，刷新后重置，不代表浏览器原生 API 验收。
+打开[开发预览](http://127.0.0.1:5173/?preview=1)。预览使用合成书签，刷新后重置；真实浏览器 API 需要通过加载扩展验证。
 
-### 发布
+### 在 Firefox 中调试
+
+Firefox 需要专用的 `.xpi` 包，生成方法见[打包与发布](docs/release.md)。本地生成的包未经签名，只能临时载入：
+
+1. 打开 `about:debugging#/runtime/this-firefox`。
+2. 点击“临时载入附加组件”，选择 `.xpi` 文件，无需解压。
+3. 打开新标签页，确认保留新标签页更改。
+
+临时载入的扩展在重启 Firefox 后失效。如果已安装商店版，先在 `about:addons` 中停用它，避免两个版本同时接管新标签页。
+
+### 检查与测试
 
 ```powershell
-npm run package:extension
-npm run package:firefox
+npm run check
+npx playwright install chromium
+npm run test:e2e
 ```
 
-打包命令需要 PowerShell，都会先构建：
+`check` 依次执行类型检查、Lint、单元测试和生产构建。E2E 使用已构建的 `dist/` 和独立测试配置文件，修改源码后需先构建。验证结果和限制见[验证记录](docs/validation.md)。
 
-- `package:extension` 生成供 Chrome／Edge 使用的 `artifacts/Pinora-<版本>.zip`。
-- `package:firefox` 生成供 Firefox 使用的未签名包 `artifacts/Pinora-<版本>-firefox.xpi`。Firefox 专用配置仅写入该包，不修改 `dist` 中的 Chrome／Edge 配置。
+## 打包与发布
 
-安装包不纳入版本控制。发布时将 `.zip` 或签名后的 `.xpi` 上传到 GitHub Release，供用户下载安装。
+生成 Chrome／Edge 的 `.zip`、Firefox 的 `.xpi`，以及准备商店提交材料，见[打包与发布](docs/release.md)。打包脚本需要 Windows PowerShell。
 
-`artifacts/` 仅跟踪下方链接的三张展示截图。测试生成的验收 JSON、浏览器截图、发布记录和安装包均留在本地；需要归档的发布证据可随对应 GitHub Release 上传。
+## 项目文档
 
-### 商店提交材料
-
-运行 `npm.cmd run package:submission`，再运行 `node scripts/capture-store-assets.mjs`，生成 `artifacts/submission/Pinora-0.0.3/`：包括 Edge ZIP、Firefox XPI、审核源码 ZIP、构建说明、商店文案、权限用途、审核备注、图标和 1280×800 截图。素材脚本使用安装在本机的 Edge 和独立测试档案。
-
-上传文件、公开隐私链接和表单填写说明见[商店提交指南](docs/store/README.md)。Firefox XPI 需由 Mozilla 签名后才能正式分发；源码包与对应 XPI 一同提交审核。
-
-## 项目资料
-
-- [架构](docs/architecture.md)、[界面与接口契约](docs/ui-contract.md)
+- [功能规格](docs/specification-v1.md)
+- [架构](docs/architecture.md)
+- [界面与接口契约](docs/ui-contract.md)
 - [验证记录](docs/validation.md)
-- [浅色截图](artifacts/pinora-light.png)、[深色截图](artifacts/pinora-dark.png)、[设置截图](artifacts/pinora-settings.png)
-- [隐私说明](public/privacy.md)、[第三方许可](public/THIRD_PARTY_NOTICES.md)
+- [打包与发布](docs/release.md)
+- [商店提交指南](docs/store/README.md)
+- [隐私说明](public/privacy.md)
+- [第三方许可](public/THIRD_PARTY_NOTICES.md)
 
-截图中的书签为隔离测试配置文件里的合成样例。
+## 许可证
+
+Pinora 采用 [MIT 许可证](LICENSE)。第三方组件的许可证见[第三方许可](public/THIRD_PARTY_NOTICES.md)。
