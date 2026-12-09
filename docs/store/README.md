@@ -11,11 +11,11 @@
 | 英文介绍与版本说明 | `copy/listing-en-US.md`，明确 UI 为简体中文 |
 | 权限说明与数据表单 | `copy/permissions.md` |
 | 审核备注 | `copy/reviewer-notes.md`，全文可粘贴，AMO 上限 3000 字符 |
-| Firefox 自身许可证 | `copy/firefox-license.txt`，当前按保留全部权利准备 |
+| Firefox 自身许可证 | 在后台列表中选择 MIT License，与仓库根目录的 `LICENSE` 一致 |
 | 商店图标 | `assets/icon-300.png`，另有 128 像素版 |
 | 商店截图 | `assets/01-light.png`、`02-dark.png`、`03-settings.png` |
 
-后台选择许可证时，使用保留全部权利的选项；如需自定义许可，粘贴 `firefox-license.txt`。公开 GitHub 仓库本身不会授予开源使用许可。
+Pinora 自身代码采用 MIT 许可证。后台选择许可证时选 MIT License，无需粘贴自定义许可文本；第三方组件的许可证随安装包附带。
 
 ## 公开链接
 
