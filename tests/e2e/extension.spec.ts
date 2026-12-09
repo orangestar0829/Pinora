@@ -244,8 +244,8 @@ test("Chromium Alpha: native bookmarks, drag, local media, synchronization and r
       await page.screenshot({
         path:
           channel === "msedge"
-            ? "artifacts/pinora-light-msedge.png"
-            : "artifacts/pinora-light.png",
+            ? "artifacts/e2e-light-msedge.png"
+            : "artifacts/e2e-light.png",
         fullPage: true,
         animations: "disabled",
       });
@@ -404,8 +404,8 @@ test("Chromium Alpha: native bookmarks, drag, local media, synchronization and r
       await page.screenshot({
         path:
           channel === "msedge"
-            ? "artifacts/pinora-dark-msedge.png"
-            : "artifacts/pinora-dark.png",
+            ? "artifacts/e2e-dark-msedge.png"
+            : "artifacts/e2e-dark.png",
         fullPage: true,
         animations: "disabled",
       });
@@ -450,8 +450,8 @@ test("Chromium Alpha: native bookmarks, drag, local media, synchronization and r
       await page.screenshot({
         path:
           channel === "msedge"
-            ? "artifacts/pinora-settings-msedge.png"
-            : "artifacts/pinora-settings.png",
+            ? "artifacts/e2e-settings-msedge.png"
+            : "artifacts/e2e-settings.png",
         fullPage: true,
         animations: "disabled",
       });

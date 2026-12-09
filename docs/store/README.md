@@ -1,6 +1,6 @@
 # 提交 Edge / Firefox
 
-在仓库根目录运行 `npm.cmd run package:submission`，安装包、Firefox 源码包和可复制的文案会输出到 `artifacts/submission/Pinora-0.0.3/`。再运行 `node scripts/capture-store-assets.mjs` 生成商店图标和三张 1280×800 截图。
+在仓库根目录运行 `npm.cmd run package:submission`，安装包、Firefox 源码包和可复制的文案会输出到 `artifacts/submission/Pinora-0.0.3/`。再运行 `node scripts/capture-store-assets.mjs` 生成商店图标和三张 1280×800 截图，并同步更新 README 截图。
 
 | 后台字段 | 使用材料 |
 | --- | --- |
@@ -13,13 +13,14 @@
 | 审核备注 | `copy/reviewer-notes.md`，全文可粘贴，AMO 上限 3000 字符 |
 | Firefox 自身许可证 | 在后台列表中选择 MIT License，与仓库根目录的 `LICENSE` 一致 |
 | 商店图标 | `assets/icon-300.png`，另有 128 像素版 |
-| 商店截图 | `assets/01-light.png`、`02-dark.png`、`03-settings.png` |
+| 商店截图 | `assets/01-classic.png`、`02-glass.png`、`03-bento.png` |
 
 Pinora 自身代码采用 MIT 许可证。后台选择许可证时选 MIT License，无需粘贴自定义许可文本；第三方组件的许可证随安装包附带。
 
 ## 公开链接
 
 - 主页：https://github.com/orangestar0829/Pinora
+- Firefox 商店：https://addons.mozilla.org/firefox/addon/pinora/
 - 隐私：https://github.com/orangestar0829/Pinora/blob/master/public/privacy.md
 - 反馈：https://github.com/orangestar0829/Pinora/issues
 
@@ -28,7 +29,7 @@ Pinora 自身代码采用 MIT 许可证。后台选择许可证时选 MIT Licens
 ## 提交顺序
 
 1. Edge：[注册开发者](https://learn.microsoft.com/en-us/microsoft-edge/extensions/publish/create-dev-account)，进入 [Partner Center](https://partner.microsoft.com/dashboard/microsoftedge/overview)，新建扩展并上传 ZIP。选择公开或隐藏分发，填写介绍、图标、隐私链接与权限用途，附审核备注后提交。
-2. Firefox：进入 [AMO 提交页](https://addons.mozilla.org/developers/addon/submit/)，选 On this site（公开上架）或 On your own（只签名自行分发），上传 XPI 和源码 ZIP，处理自动验证结果后提交。完成后下载签名包；不要把未签名包当作正式可长期安装的版本分发。
+2. Firefox：已选择 On this site（公开上架）并在 [AMO](https://addons.mozilla.org/firefox/addon/pinora/) 上架。后续版本在 [AMO 开发者中心](https://addons.mozilla.org/developers/addons)的原条目下“上传新版本”，上传 XPI 和源码 ZIP，处理自动验证结果后提交；不要新建条目或改用 On your own（自行分发）。审核通过后，Firefox 会自动为用户更新，无需另行分发签名包。
 
 Firefox 的兼容平台仅选择桌面版。此前 0.0.2 的 AMO 自动验证有 0 个错误、3 个警告；0.0.3 需要重新验证。桌面最低版本保持 140，不声明 Android 支持；此前警告的来源见 `copy/reviewer-notes.md`。最终签名和审核结果以 AMO 后台为准。
 

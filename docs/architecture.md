@@ -32,7 +32,7 @@ flowchart TD
 
 `src/features/bookmarks` owns drag zones, dialogs, context menus and the grid. `src/features/settings` owns theme/layout controls, the wallpaper layer and image crop editor. React text rendering is used for all bookmark titles; executable URL schemes never appear as actionable native link targets.
 
-`scripts/package.ps1` creates the Chrome/Edge ZIP from `dist`. Its `-Firefox` option stages a separate copy, removes Chromium-only manifest fields and adds Firefox settings before creating an unsigned XPI. It leaves the Chromium manifest in `dist` unchanged. Generated packages, test reports and browser screenshots stay local or accompany a GitHub Release; only the three README screenshots are tracked under `artifacts`.
+`scripts/package.ps1` creates the Chrome/Edge ZIP from `dist`. Its `-Firefox` option stages a separate copy, removes Chromium-only manifest fields and adds Firefox settings before creating an unsigned XPI. It leaves the Chromium manifest in `dist` unchanged. Generated packages, test reports and browser screenshots stay local or accompany a GitHub Release; only the screenshots referenced by README are tracked under `artifacts`.
 
 ## Sources and clean-room record
 

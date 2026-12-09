@@ -56,7 +56,7 @@ npm run test:e2e -- tests/e2e/fixed-folder.spec.ts tests/e2e/content-settings.sp
 
 使用 Edge 时，在单独的 PowerShell 会话中先设置 `$env:PINORA_TEST_CHANNEL = 'msedge'`，再运行同一命令。Firefox 冒烟验证使用独立工具和配置文件，当前 `npm run test:e2e` 仍面向 Chromium／Edge。
 
-测试运行生成的验收 JSON、浏览器截图和报告留在本地，不纳入版本控制。仓库只保留 README 引用的三张展示截图；需要归档的发布证据可随对应 GitHub Release 上传。
+测试运行生成的验收 JSON、浏览器截图和报告留在本地，不纳入版本控制。仓库只保留 README 引用的展示截图；需要归档的发布证据可随对应 GitHub Release 上传。
 
 ## 初始验收（2026-10-07）
 
@@ -114,6 +114,6 @@ Edge 自动化回归使用隔离测试配置和必需权限副本；仅热门网
 
 - 页面请求监听覆盖扩展页面请求，不宣称控制浏览器自身的同步、更新或操作系统流量。
 - 启动时间样本来自本机、小型合成书签库；`warmReadyObservedMs` 是导航后观察到卡片可见的时间，不代表所有设备或冷启动保证。
-- Chromium／Edge E2E 是主要自动化运行时证据；Firefox 已完成适配和上述冒烟验证，尚无 Firefox 全量 E2E。Mozilla 签名、商店发布与名称检查尚未进行。
+- Chromium／Edge E2E 是主要自动化运行时证据；Firefox 已完成适配和上述冒烟验证，尚无 Firefox 全量 E2E。Firefox 版已通过 Mozilla 签名，并在 [AMO](https://addons.mozilla.org/firefox/addon/pinora/) 公开上架；各版本的审核结果以 AMO 后台为准。Edge 商店发布与名称检查尚未进行。
 - 当前版本尚未实现完整多选、Downloads、备份和高级主题；Top Sites 与 History 仅提供本地读取、开关和行数控制。
 - 当前版本在原生书签事件后重新建立快照与索引，尚未实现增量索引。未引用的图片 Blob 已支持带 24 小时宽限期的回收，并保护当前设置和恢复副本的引用；缺少 Web Locks 时跳过回收。

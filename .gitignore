@@ -10,3 +10,5 @@ playwright-report/
 !/artifacts/pinora-light.png
 !/artifacts/pinora-dark.png
 !/artifacts/pinora-settings.png
+!/artifacts/pinora-glass.png
+!/artifacts/pinora-bento.png

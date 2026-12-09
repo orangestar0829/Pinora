@@ -82,6 +82,9 @@ React, React DOM, Scheduler and Lucide are bundled from the locked npm dependenc
         foreach ($name in @('package.json', 'package-lock.json', 'tsconfig.json', 'vite.config.ts', 'eslint.config.js', 'playwright.config.ts', 'index.html', 'README.md', 'LICENSE')) {
             $sourceFiles += Get-Item -LiteralPath (Join-Path $projectDirectory $name)
         }
+        foreach ($name in @('pinora-light.png', 'pinora-dark.png', 'pinora-settings.png', 'pinora-glass.png', 'pinora-bento.png')) {
+            $sourceFiles += Get-Item -LiteralPath (Join-Path $projectDirectory "artifacts/$name")
+        }
         foreach ($file in $sourceFiles) {
             $relativePath = $file.FullName.Substring($projectDirectory.Length + 1).Replace('\', '/')
             [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $file.FullName, $relativePath, [IO.Compression.CompressionLevel]::Optimal)

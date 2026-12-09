@@ -90,16 +90,37 @@ try {
   };
   const openSettings = () => page.getByRole("button", { name: "外观与设置", exact: true }).click();
   const dialog = page.getByRole("dialog");
-  await capture("01-light.png");
+  await capture("01-classic.png");
+  for (const [label, preset, filename] of [
+    ["雾面玻璃", "glass", "02-glass.png"],
+    ["撞色拼贴", "bento", "03-bento.png"],
+  ]) {
+    await openSettings();
+    await dialog.getByRole("button", { name: label, exact: true }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-preset", preset);
+    await dialog.getByRole("button", { name: "关闭", exact: true }).click();
+    await capture(filename);
+  }
+
+  // README screenshots share the store viewport so every image has the same size.
+  const readme = (name) => path.join(root, "artifacts", name);
+  await copyFile(path.join(output, "01-classic.png"), readme("pinora-light.png"));
+  await copyFile(path.join(output, "02-glass.png"), readme("pinora-glass.png"));
+  await copyFile(path.join(output, "03-bento.png"), readme("pinora-bento.png"));
   await openSettings();
+  await dialog.getByRole("button", { name: "外观", exact: true }).click();
+  await dialog.getByRole("button", { name: "经典", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-preset", "classic");
   await dialog.getByRole("button", { name: "深色", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await dialog.getByRole("button", { name: "关闭", exact: true }).click();
-  await capture("02-dark.png");
+  await page.screenshot({ path: readme("pinora-dark.png"), animations: "disabled" });
   await openSettings();
+  await dialog.getByRole("button", { name: "外观", exact: true }).click();
   await dialog.getByRole("button", { name: "浅色", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await capture("03-settings.png");
+  await page.screenshot({ path: readme("pinora-settings.png"), animations: "disabled" });
+  await dialog.getByRole("button", { name: "关闭", exact: true }).click();
 
   const svg = await readFile("public/logo.svg", "utf8");
   const png = await page.evaluate(async (svg) => {
@@ -122,7 +143,8 @@ try {
     customDemoIcons: true,
     errors,
     externalPageRequests: external,
-    screenshots: ["01-light.png", "02-dark.png", "03-settings.png"],
+    screenshots: ["01-classic.png", "02-glass.png", "03-bento.png"],
+    readmeScreenshots: ["pinora-light.png", "pinora-glass.png", "pinora-bento.png", "pinora-dark.png", "pinora-settings.png"],
   };
   await writeFile(path.join(output, "capture.json"), `${JSON.stringify(record, null, 2)}\n`);
   console.log(`Store assets: ${output}`);
