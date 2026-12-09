@@ -6,6 +6,8 @@
     <meta name="color-scheme" content="light dark" />
     <title>Pinora · 新标签页</title>
     <!-- Extension pages get no automatic favicon; manifest icons are not used for tabs.
+         Edge ignores this on its new tab page and draws its own new-tab icon there;
+         it applies when the page is opened by its chrome-extension:// address.
          A single SVG keeps the hand-tuned 16 px drawing: given 16 and 32 px PNGs,
          Chromium picks the 32 px one even at 1x and scales it down. -->
     <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />

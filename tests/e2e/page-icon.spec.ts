@@ -5,7 +5,10 @@ import path from "node:path";
 const channel =
   process.env.PINORA_TEST_CHANNEL === "msedge" ? "msedge" : "chromium";
 
-test("the new tab declares its icon and the browser uses it for the tab", async () => {
+// Checks the declaration and the browser's record of the tab's favicon. Headless
+// runs draw no tab strip, so this does not show what the tab displays: Edge
+// records this icon for its new tab page yet draws its own new-tab icon there.
+test("the new tab declares its icon and the browser records it", async () => {
   await mkdir(".test-profiles", { recursive: true });
   const profile = await mkdtemp(
     path.join(process.cwd(), ".test-profiles", "page-icon-"),
