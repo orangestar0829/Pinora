@@ -24,7 +24,7 @@ The interface is in Simplified Chinese. This extension replaces your new tab pag
 
 ## Version 0.0.3 release notes
 
-Adds warm paper, frosted glass and colorful collage styles, draggable home section ordering, and improved readability on custom backgrounds.
+Adds warm paper, frosted glass and colorful collage styles, draggable home section ordering, improved readability on custom backgrounds, and a new bookmark ribbon icon. The source code is now released under the MIT License.
 
 ## Links
 

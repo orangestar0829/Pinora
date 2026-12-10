@@ -31,7 +31,7 @@ Pinora 自身代码采用 MIT 许可证。后台选择许可证时选 MIT Licens
 1. Edge：[注册开发者](https://learn.microsoft.com/en-us/microsoft-edge/extensions/publish/create-dev-account)，进入 [Partner Center](https://partner.microsoft.com/dashboard/microsoftedge/overview)，新建扩展并上传 ZIP。选择公开或隐藏分发，填写介绍、图标、隐私链接与权限用途，附审核备注后提交。
 2. Firefox：已选择 On this site（公开上架）并在 [AMO](https://addons.mozilla.org/firefox/addon/pinora/) 上架。后续版本在 [AMO 开发者中心](https://addons.mozilla.org/developers/addons)的原条目下“上传新版本”，上传 XPI 和源码 ZIP，处理自动验证结果后提交；不要新建条目或改用 On your own（自行分发）。审核通过后，Firefox 会自动为用户更新，无需另行分发签名包。
 
-Firefox 的兼容平台仅选择桌面版。此前 0.0.2 的 AMO 自动验证有 0 个错误、3 个警告；0.0.3 需要重新验证。桌面最低版本保持 140，不声明 Android 支持；此前警告的来源见 `copy/reviewer-notes.md`。最终签名和审核结果以 AMO 后台为准。
+Firefox 的兼容平台仅选择桌面版。此前 0.0.2 的 AMO 自动验证有 0 个错误、3 个警告；0.0.3 上传前用 addons-linter 10.17.0 本地检查，结果相同（0 个错误、3 个警告），上传后以 AMO 的自动验证为准。桌面最低版本保持 140，不声明 Android 支持；此前警告的来源见 `copy/reviewer-notes.md`。最终签名和审核结果以 AMO 后台为准。
 
 开发者账号、商店条款和最终提交由账号本人完成。支持入口使用 GitHub Issues，无需公开个人邮箱。
 
