@@ -7,7 +7,8 @@ const channel =
 
 type FocusRefresh = Window & {
   clickedCard: HTMLAnchorElement;
-  pendingReads: number;
+  reads: number;
+  checks: number;
 };
 
 for (const section of ["recent-visits", "top-sites"]) {
@@ -46,6 +47,12 @@ for (const section of ["recent-visits", "top-sites"]) {
         channel === "msedge" ? "edge://newtab/" : "chrome://newtab/",
       );
       await expect(page.locator(".loading-ring")).toHaveCount(0);
+      await page.evaluate(() =>
+        chrome.history.addUrl({ url: "https://focus.example.test/recent" }),
+      );
+      // The page reads history once when it opens.
+      await page.reload();
+      await expect(page.locator(".loading-ring")).toHaveCount(0);
       await page.evaluate(async () => {
         chrome.topSites.get = async () => [
           {
@@ -53,9 +60,6 @@ for (const section of ["recent-visits", "top-sites"]) {
             url: "https://focus.example.test/popular",
           },
         ];
-        await chrome.history.addUrl({
-          url: "https://focus.example.test/recent",
-        });
         await chrome.storage.local.set({
           "pinora.settings": {
             schemaVersion: 1,
@@ -63,7 +67,6 @@ for (const section of ["recent-visits", "top-sites"]) {
             showTopSites: true,
           },
         });
-        window.dispatchEvent(new Event("focus"));
       });
       await expect(page.locator(".recent-visits .tile-main")).toHaveCount(1);
       await expect(page.locator(".top-sites .tile-main")).toHaveCount(1);
@@ -76,20 +79,25 @@ for (const section of ["recent-visits", "top-sites"]) {
         gate.clickedCard = document.querySelector<HTMLAnchorElement>(
           `.${section} .tile-main`,
         )!;
-        gate.pendingReads = 0;
+        gate.reads = 0;
+        gate.checks = 0;
         const search = chrome.history.search.bind(chrome.history);
         const topSites = chrome.topSites.get.bind(chrome.topSites);
-        const pause = () =>
-          new Promise<void>(() => {
-            gate.pendingReads++;
-          });
+        const contains = chrome.permissions.contains.bind(chrome.permissions);
         chrome.history.search = async (query) => {
-          await pause();
+          gate.reads++;
           return search(query);
         };
         chrome.topSites.get = async () => {
-          await pause();
+          gate.reads++;
           return topSites();
+        };
+        chrome.permissions.contains = async (
+          permissions: chrome.permissions.Permissions,
+        ) => {
+          const granted = await contains(permissions);
+          gate.checks++;
+          return granted;
         };
       }, section);
 
@@ -101,11 +109,15 @@ for (const section of ["recent-visits", "top-sites"]) {
       );
       await page.mouse.down();
       await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+      // Both sections only recheck access; neither reads its list again.
       await expect
         .poll(() =>
-          page.evaluate(() => (window as unknown as FocusRefresh).pendingReads),
+          page.evaluate(() => (window as unknown as FocusRefresh).checks),
         )
         .toBe(2);
+      expect(
+        await page.evaluate(() => (window as unknown as FocusRefresh).reads),
+      ).toBe(0);
       expect(
         await page.evaluate(
           () => (window as unknown as FocusRefresh).clickedCard.isConnected,

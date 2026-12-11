@@ -25,7 +25,7 @@ async function launch(name: string) {
   manifest.permissions.push("history", "topSites");
   delete manifest.optional_permissions;
   await writeFile(manifestPath, JSON.stringify(manifest));
-  return chromium.launchPersistentContext(profile, {
+  const context = await chromium.launchPersistentContext(profile, {
     channel,
     headless: true,
     viewport: { width: 1280, height: 1100 },
@@ -34,6 +34,17 @@ async function launch(name: string) {
       `--load-extension=${extension}`,
     ],
   });
+  // The page reads top sites once when it opens, so the controlled list must
+  // be in place before the app starts on every load.
+  await context.addInitScript(() => {
+    if (!globalThis.chrome?.topSites) return;
+    chrome.topSites.get = async () =>
+      ["One", "Two", "Three"].map((title) => ({
+        title: `Popular ${title}`,
+        url: `https://${title.toLowerCase()}.popular.test/`,
+      }));
+  });
+  return context;
 }
 
 // Bookmarks, a few real history entries and a controlled top-sites list.
@@ -82,21 +93,13 @@ async function seed(context: BrowserContext, page: Page) {
     await visited.goto(`https://order.example.test/${index}`);
   await visited.close();
   await page.bringToFront();
-  await refresh(page);
+  // Reopen so the page reads the visits made above.
+  await refresh(page, true);
 }
 
-// Reload-safe: the native top-sites list is replaced after every load.
 async function refresh(page: Page, reload = false) {
   if (reload) await page.reload();
   await expect(page.locator(".loading-ring")).toHaveCount(0);
-  await page.evaluate(() => {
-    chrome.topSites.get = async () =>
-      ["One", "Two", "Three"].map((title) => ({
-        title: `Popular ${title}`,
-        url: `https://${title.toLowerCase()}.popular.test/`,
-      }));
-    window.dispatchEvent(new Event("focus"));
-  });
   await expect(page.locator(".top-sites .tile-main").first()).toBeVisible();
 }
 

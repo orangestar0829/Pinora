@@ -7,12 +7,20 @@ import {
   type ReactNode,
 } from "react";
 import type { Runtime } from "../../app/runtime";
-import type { RecentVisit } from "../../types/browser";
+import type {
+  BrowserAdapter,
+  HistoryChange,
+  RecentVisit,
+} from "../../types/browser";
 import { hostname, safeHref } from "../../domain/url";
 import { useGridColumns } from "./useGridColumns";
 import { BadgeIcon } from "../../components/BookmarkIcon";
 
 type Status = "loading" | "permission" | "denied" | "ready" | "error";
+
+// Read once per page load. Mounting again on the same page (after a search or
+// a subfolder) shows the same list; new visits wait for the next new tab.
+const snapshots = new WeakMap<BrowserAdapter, RecentVisit[]>();
 
 export function RecentVisits({
   runtime,
@@ -30,6 +38,7 @@ export function RecentVisits({
   const [readError, setReadError] = useState("");
   const alive = useRef(false);
   const revision = useRef(0);
+  const reading = useRef(false);
   const denied = useRef(false);
   const { gridRef, columns } = useGridColumns(
     runtime.settings.value.layout,
@@ -37,50 +46,69 @@ export function RecentVisits({
   );
   const maxRows = Math.max(1, Math.min(4, rows));
 
+  // Drops the list, its page snapshot and any read still in flight.
+  const clear = useCallback(
+    (next: Status, error = "") => {
+      revision.current++;
+      reading.current = false;
+      snapshots.delete(adapter);
+      setEntries([]);
+      setReadError(error);
+      setStatus(next);
+    },
+    [adapter],
+  );
+
   const refresh = useCallback(
-    async (keepVisible = false) => {
+    async (reuse = false) => {
       const current = ++revision.current;
       const active = () => alive.current && revision.current === current;
-      // Returning from the address bar can happen between pointer down and click.
-      // Keep the current links mounted during this refresh so the click survives.
-      if (!keepVisible) {
-        setEntries([]);
-        setStatus("loading");
-      }
+      reading.current = true;
+      setEntries([]);
+      setStatus("loading");
       setReadError("");
       try {
         const granted = await adapter.hasHistoryPermission();
         if (!active()) return;
-        if (!granted) {
-          setEntries([]);
-          setStatus(denied.current ? "denied" : "permission");
-          return;
-        }
-        const visits = await adapter.getRecentVisits();
+        if (!granted) return clear(denied.current ? "denied" : "permission");
+        const saved = reuse ? snapshots.get(adapter) : undefined;
+        const visits = saved ?? (await adapter.getRecentVisits());
         if (!active()) return;
         // Recheck after the read so a revoked grant never publishes old results.
         const stillGranted = await adapter.hasHistoryPermission();
         if (!active()) return;
-        if (!stillGranted) {
-          setEntries([]);
-          setStatus("permission");
-          return;
-        }
+        if (!stillGranted) return clear("permission");
+        reading.current = false;
+        snapshots.set(adapter, visits);
         denied.current = false;
         setEntries(visits);
         setStatus("ready");
       } catch (reason) {
-        if (active()) {
-          setEntries([]);
-          setReadError(
+        if (active())
+          clear(
+            "error",
             reason instanceof Error ? reason.message : String(reason),
           );
-          setStatus("error");
-        }
       }
     },
-    [adapter],
+    [adapter, clear],
   );
+
+  // Returning to the page only confirms access; the list itself stays put.
+  const recheck = useCallback(async () => {
+    const current = revision.current;
+    const active = () => alive.current && revision.current === current;
+    try {
+      const granted = await adapter.hasHistoryPermission();
+      if (active() && !granted) clear("permission");
+    } catch (reason) {
+      if (active())
+        clear(
+          "error",
+          reason instanceof Error ? reason.message : String(reason),
+        );
+    }
+  }, [adapter, clear]);
 
   useEffect(() => {
     alive.current = true;
@@ -88,19 +116,26 @@ export function RecentVisits({
       return () => {
         alive.current = false;
       };
-    const reload = () => {
-      void refresh();
+    const changed = (change: HistoryChange) => {
+      if (change.kind === "permission") return void refresh();
+      // Deleted pages leave at once; nothing is added or reordered.
+      const { urls } = change;
+      const keep = (visits: RecentVisit[]) =>
+        urls === "all" ? [] : visits.filter(({ url }) => !urls.includes(url));
+      const saved = snapshots.get(adapter);
+      if (saved) snapshots.set(adapter, keep(saved));
+      // A read already under way may still return the deleted pages.
+      if (reading.current) void refresh(true);
+      else setEntries(keep);
     };
-    const refocus = () => {
-      void refresh(true);
-    };
+    const refocus = () => void recheck();
     const visible = () => {
       if (document.visibilityState === "visible") refocus();
     };
-    const unsubscribe = adapter.onHistoryChanged(reload);
+    const unsubscribe = adapter.onHistoryChanged(changed);
     window.addEventListener("focus", refocus);
     document.addEventListener("visibilitychange", visible);
-    reload();
+    void refresh(true);
     return () => {
       alive.current = false;
       revision.current++;
@@ -108,7 +143,7 @@ export function RecentVisits({
       window.removeEventListener("focus", refocus);
       document.removeEventListener("visibilitychange", visible);
     };
-  }, [adapter, refresh]);
+  }, [adapter, refresh, recheck]);
 
   async function open(visit: RecentVisit, event: MouseEvent) {
     event.preventDefault();

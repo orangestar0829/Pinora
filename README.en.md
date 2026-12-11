@@ -76,6 +76,8 @@ Choose your home folder in 外观与设置 → 外观 → 书签文件夹 (Appea
 
 In 外观与设置 → 布局 → 主页内容 (Appearance & Settings → Layout → Home content), grant each permission, turn each section on or off, and show **1–4 rows**. Recent visits come from your browsing history; top sites come from the browser's most visited list.
 
+Both lists are read once when a new tab opens and then stay as they are: browsing elsewhere or returning to the page does not reorder them or add entries. The next new tab shows the latest lists. History you delete in the browser leaves Recent visits right away.
+
 Both sections appear below your bookmarks and hide while you search or browse a subfolder. Hover a section and drag the handle next to its title to reorder Bookmarks, Recent visits and Top sites, or focus the handle with Tab and press ↑ / ↓. The order is saved automatically.
 
 ### Appearance and layout

@@ -46,6 +46,22 @@ test("history grids respect actual columns and keep complete cards focusable", a
         title: "Layout fixture",
         url: "https://bookmark.example.test/",
       });
+    });
+    await context.route("https://recent-layout.example.test/**", (route) =>
+      route.fulfill({
+        contentType: "text/html; charset=utf-8",
+        body: `<title>Recent fixture with a long two-line title ${new URL(route.request().url()).pathname}</title>`,
+      }),
+    );
+    const visited = await context.newPage();
+    for (let index = 0; index < 28; index++)
+      await visited.goto(`https://recent-layout.example.test/${index}`);
+    await visited.close();
+    await page.bringToFront();
+    // An open page keeps its list; reopening it reads the new visits.
+    await page.reload();
+    await expect(page.locator(".loading-ring")).toHaveCount(0);
+    await page.evaluate(async () => {
       // Native topSites can contain too few entries in a new profile. Only its
       // data list is controlled; the production component and adapter are used.
       chrome.topSites.get = async () =>
@@ -63,18 +79,6 @@ test("history grids respect actual columns and keep complete cards focusable", a
         },
       });
     });
-    await context.route("https://recent-layout.example.test/**", (route) =>
-      route.fulfill({
-        contentType: "text/html; charset=utf-8",
-        body: `<title>Recent fixture with a long two-line title ${new URL(route.request().url()).pathname}</title>`,
-      }),
-    );
-    const visited = await context.newPage();
-    for (let index = 0; index < 28; index++)
-      await visited.goto(`https://recent-layout.example.test/${index}`);
-    await visited.close();
-    await page.bringToFront();
-    await page.evaluate(() => window.dispatchEvent(new Event("focus")));
     await expect(
       page.locator(".recent-visits .tile-title").first(),
     ).toContainText("Recent fixture");

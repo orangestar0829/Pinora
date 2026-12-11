@@ -20,12 +20,15 @@ export interface PopularSite {
   title: string;
   url: string;
 }
+/** A history grant change, or pages deleted from history ("all" when cleared). */
+export type HistoryChange =
+  { kind: "permission" } | { kind: "removed"; urls: string[] | "all" };
 export interface BrowserAdapter {
   readonly preview: boolean;
   hasHistoryPermission(): Promise<boolean>;
   requestHistoryPermission(): Promise<boolean>;
   getRecentVisits(): Promise<RecentVisit[]>;
-  onHistoryChanged(listener: () => void): () => void;
+  onHistoryChanged(listener: (change: HistoryChange) => void): () => void;
   hasTopSitesPermission(): Promise<boolean>;
   requestTopSitesPermission(): Promise<boolean>;
   getTopSites(): Promise<PopularSite[]>;

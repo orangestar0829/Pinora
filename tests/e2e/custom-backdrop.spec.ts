@@ -102,7 +102,7 @@ async function launch(name: string) {
   manifest.permissions.push("history", "topSites");
   delete manifest.optional_permissions;
   await writeFile(manifestPath, JSON.stringify(manifest));
-  return chromium.launchPersistentContext(profile, {
+  const context = await chromium.launchPersistentContext(profile, {
     channel,
     headless: true,
     viewport: { width: 1280, height: 1000 },
@@ -111,6 +111,18 @@ async function launch(name: string) {
       `--load-extension=${extension}`,
     ],
   });
+  // Swap in the list chosen by topSites() before the app starts on each load.
+  await context.addInitScript(() => {
+    const saved = sessionStorage.getItem("pinora.test.topSites");
+    if (!saved || !globalThis.chrome?.topSites) return;
+    const titles = JSON.parse(saved) as string[];
+    chrome.topSites.get = async () =>
+      titles.map((title) => ({
+        title: `Popular ${title}`,
+        url: `https://${title.toLowerCase()}.popular.test/`,
+      }));
+  });
+  return context;
 }
 
 async function seed(context: BrowserContext, page: Page) {
@@ -174,16 +186,15 @@ const merge = (page: Page, patch: Record<string, unknown>) =>
       },
     });
   }, patch);
-// The native top-sites list is replaced after every load.
+// The page reads top sites once when it opens: pick the list, then reopen.
 async function topSites(page: Page, titles: string[]) {
-  await page.evaluate((titles) => {
-    chrome.topSites.get = async () =>
-      titles.map((title) => ({
-        title: `Popular ${title}`,
-        url: `https://${title.toLowerCase()}.popular.test/`,
-      }));
-    window.dispatchEvent(new Event("focus"));
-  }, titles);
+  await page.evaluate(
+    (titles) =>
+      sessionStorage.setItem("pinora.test.topSites", JSON.stringify(titles)),
+    titles,
+  );
+  await page.reload();
+  await expect(page.locator(".loading-ring")).toHaveCount(0);
   await expect(
     page.locator(
       titles.length
