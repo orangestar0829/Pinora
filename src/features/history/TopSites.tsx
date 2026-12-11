@@ -7,12 +7,15 @@ import {
   type ReactNode,
 } from "react";
 import type { Runtime } from "../../app/runtime";
-import type { PopularSite } from "../../types/browser";
+import type { BrowserAdapter, PopularSite } from "../../types/browser";
 import { hostname, safeHref } from "../../domain/url";
 import { useGridColumns } from "./useGridColumns";
 import { BadgeIcon } from "../../components/BookmarkIcon";
 
 type Status = "loading" | "permission" | "ready" | "error";
+
+// Read once per page load, like recent visits: the next new tab shows changes.
+const snapshots = new WeakMap<BrowserAdapter, PopularSite[]>();
 
 export function TopSites({
   runtime,
@@ -36,37 +39,61 @@ export function TopSites({
     runtime.settings.value.preset,
   );
 
+  // Drops the list, its page snapshot and any read still in flight.
+  const clear = useCallback(
+    (next: Status, error = "") => {
+      revision.current++;
+      snapshots.delete(adapter);
+      setEntries([]);
+      setReadError(error);
+      setStatus(next);
+    },
+    [adapter],
+  );
+
   const refresh = useCallback(
-    async (keepVisible = false) => {
+    async (reuse = false) => {
       const current = ++revision.current;
       const active = () => alive.current && revision.current === current;
-      // Do not replace a link while the first click is returning page focus.
-      if (!keepVisible) {
-        setEntries([]);
-        setStatus("loading");
-      }
+      setEntries([]);
+      setStatus("loading");
       setReadError("");
       try {
         const granted = await adapter.hasTopSitesPermission();
         if (!active()) return;
-        if (!granted) {
-          setEntries([]);
-          setStatus("permission");
-          return;
-        }
-        const sites = await adapter.getTopSites();
+        if (!granted) return clear("permission");
+        const saved = reuse ? snapshots.get(adapter) : undefined;
+        const sites = saved ?? (await adapter.getTopSites());
         if (!active()) return;
+        snapshots.set(adapter, sites);
         setEntries(sites);
         setStatus("ready");
       } catch (reason) {
-        if (!active()) return;
-        setEntries([]);
-        setReadError(reason instanceof Error ? reason.message : String(reason));
-        setStatus("error");
+        if (active())
+          clear(
+            "error",
+            reason instanceof Error ? reason.message : String(reason),
+          );
       }
     },
-    [adapter],
+    [adapter, clear],
   );
+
+  // Returning to the page only confirms access; the list itself stays put.
+  const recheck = useCallback(async () => {
+    const current = revision.current;
+    const active = () => alive.current && revision.current === current;
+    try {
+      const granted = await adapter.hasTopSitesPermission();
+      if (active() && !granted) clear("permission");
+    } catch (reason) {
+      if (active())
+        clear(
+          "error",
+          reason instanceof Error ? reason.message : String(reason),
+        );
+    }
+  }, [adapter, clear]);
 
   useEffect(() => {
     alive.current = true;
@@ -77,14 +104,14 @@ export function TopSites({
       };
     }
     const reload = () => void refresh();
-    const refocus = () => void refresh(true);
+    const refocus = () => void recheck();
     const visible = () => {
       if (document.visibilityState === "visible") refocus();
     };
     const unsubscribe = adapter.onTopSitesChanged(reload);
     window.addEventListener("focus", refocus);
     document.addEventListener("visibilitychange", visible);
-    reload();
+    void refresh(true);
     return () => {
       alive.current = false;
       revision.current++;
@@ -92,7 +119,7 @@ export function TopSites({
       window.removeEventListener("focus", refocus);
       document.removeEventListener("visibilitychange", visible);
     };
-  }, [adapter, refresh]);
+  }, [adapter, refresh, recheck]);
 
   async function open(site: PopularSite, event: MouseEvent) {
     event.preventDefault();

@@ -22,7 +22,7 @@ function setup(granted = false) {
   const history = {
     search: vi.fn().mockResolvedValue([]),
     onVisited: event<[]>(),
-    onVisitRemoved: event<[]>(),
+    onVisitRemoved: event<[chrome.history.RemovedResult]>(),
   };
   vi.stubGlobal("chrome", { permissions, history });
   return { permissions, history };
@@ -82,25 +82,35 @@ describe("recent browser visits", () => {
     expect(visits[0].title).toBe("https://same.example/");
   });
 
-  it("attaches on permission grant and immediately notifies/detaches on removal", async () => {
+  it("reports grants and deletions but never new visits", async () => {
     const { permissions, history } = setup();
     const listener = vi.fn();
     const dispose = chromiumAdapter.onHistoryChanged(listener);
     await Promise.resolve();
-    expect(history.onVisited.listeners.size).toBe(0);
+    expect(history.onVisitRemoved.listeners.size).toBe(0);
     permissions.onAdded.emit({ permissions: ["storage"] });
     expect(listener).not.toHaveBeenCalled();
     permissions.onAdded.emit({ permissions: ["history"] });
-    history.onVisited.emit();
-    history.onVisitRemoved.emit();
-    expect(listener).toHaveBeenCalledTimes(3);
+    expect(listener).toHaveBeenLastCalledWith({ kind: "permission" });
+    // An open page keeps its list, so new visits are not even subscribed.
+    expect(history.onVisited.listeners.size).toBe(0);
+    history.onVisitRemoved.emit({
+      allHistory: false,
+      urls: ["https://deleted.example/"],
+    });
+    expect(listener).toHaveBeenLastCalledWith({
+      kind: "removed",
+      urls: ["https://deleted.example/"],
+    });
+    history.onVisitRemoved.emit({ allHistory: true, urls: [] });
+    expect(listener).toHaveBeenLastCalledWith({ kind: "removed", urls: "all" });
     permissions.onRemoved.emit({ permissions: ["history"] });
     expect(listener).toHaveBeenCalledTimes(4);
-    expect(history.onVisited.listeners.size).toBe(0);
+    expect(listener).toHaveBeenLastCalledWith({ kind: "permission" });
+    expect(history.onVisitRemoved.listeners.size).toBe(0);
     permissions.onAdded.emit({ permissions: ["history"] });
-    expect(history.onVisited.listeners.size).toBe(1);
+    expect(history.onVisitRemoved.listeners.size).toBe(1);
     dispose();
-    expect(history.onVisited.listeners.size).toBe(0);
     expect(history.onVisitRemoved.listeners.size).toBe(0);
     expect(permissions.onAdded.listeners.size).toBe(0);
     expect(permissions.onRemoved.listeners.size).toBe(0);
@@ -111,8 +121,8 @@ describe("recent browser visits", () => {
     const listener = vi.fn();
     const dispose = chromiumAdapter.onHistoryChanged(listener);
     await Promise.resolve();
-    expect(history.onVisited.listeners.size).toBe(1);
-    Object.assign(history, { onVisited: undefined, onVisitRemoved: undefined });
+    expect(history.onVisitRemoved.listeners.size).toBe(1);
+    Object.assign(history, { onVisitRemoved: undefined });
     permissions.onRemoved.emit({ permissions: ["history"] });
     expect(listener).toHaveBeenCalledOnce();
     dispose();
@@ -134,7 +144,7 @@ describe("recent browser visits", () => {
       else permissions.onRemoved.emit({ permissions: ["history"] });
       resolve(true);
       await Promise.resolve();
-      expect(history.onVisited.listeners.size).toBe(0);
+      expect(history.onVisitRemoved.listeners.size).toBe(0);
       dispose();
     },
   );
@@ -143,12 +153,12 @@ describe("recent browser visits", () => {
     const { permissions, history } = setup(true);
     const dispose = chromiumAdapter.onHistoryChanged(vi.fn());
     await Promise.resolve();
-    expect(history.onVisited.listeners.size).toBe(1);
+    expect(history.onVisitRemoved.listeners.size).toBe(1);
     dispose();
     permissions.contains.mockRejectedValue(new Error("unavailable"));
     const disposeRejected = chromiumAdapter.onHistoryChanged(vi.fn());
     await Promise.resolve();
-    expect(history.onVisited.listeners.size).toBe(0);
+    expect(history.onVisitRemoved.listeners.size).toBe(0);
     disposeRejected();
   });
 

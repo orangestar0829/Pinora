@@ -102,29 +102,33 @@ function createExtensionAdapter(
       let disposed = false;
       let revision = 0;
       let attached: typeof chrome.history | undefined;
+      // New visits are not reported: an open page keeps the list it opened with.
+      const deleted = (result: chrome.history.RemovedResult) =>
+        listener({
+          kind: "removed",
+          urls: result.allHistory ? "all" : (result.urls ?? []),
+        });
       const detach = () => {
         // Firefox removes these events from even a retained history object on revocation.
-        attached?.onVisited?.removeListener(listener);
-        attached?.onVisitRemoved?.removeListener(listener);
+        attached?.onVisitRemoved?.removeListener(deleted);
         attached = undefined;
       };
       const attach = () => {
         if (disposed || attached || !api().history) return;
         attached = api().history;
-        attached.onVisited.addListener(listener);
-        attached.onVisitRemoved.addListener(listener);
+        attached.onVisitRemoved.addListener(deleted);
       };
       const added = (permissions: chrome.permissions.Permissions) => {
         if (!permissions.permissions?.includes("history")) return;
         revision++;
         attach();
-        listener();
+        listener({ kind: "permission" });
       };
       const removed = (permissions: chrome.permissions.Permissions) => {
         if (!permissions.permissions?.includes("history")) return;
         revision++;
         detach();
-        listener();
+        listener({ kind: "permission" });
       };
       const { permissions } = api();
       permissions.onAdded.addListener(added);

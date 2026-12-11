@@ -101,10 +101,16 @@ test("Recent visits read native history and clear when the permission check chan
     for (let i = 0; i < 16; i++)
       await visited.goto(`https://recent.example.test/${i}`);
     await visited.close();
-    await expect(section().locator(".bookmark-tile")).toHaveCount(14);
-    // Focus refresh picks up final titles after native history's visited event.
+    // The open page keeps the list it opened with, even when it regains focus.
     await page.bringToFront();
     await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+    // Absence needs a settle time: the old live list updated well within this.
+    await page.waitForTimeout(1000);
+    await expect(section()).toContainText("暂无最近访问记录");
+    await expect(section().locator(".bookmark-tile")).toHaveCount(0);
+    // Opening the page again reads the new visits.
+    await page.reload();
+    await expect(section().locator(".bookmark-tile")).toHaveCount(14);
     await expect(section().locator(".tile-main").first()).toHaveAttribute(
       "href",
       "https://recent.example.test/15",
@@ -124,10 +130,20 @@ test("Recent visits read native history and clear when the permission check chan
       await section().evaluate((el) => getComputedStyle(el).borderTopWidth),
     ).toBe("1px");
 
+    // A visit made while the page is open waits for the next open, even after
+    // a search unmounts and remounts the section.
+    const later = await context.newPage();
+    await later.goto("https://recent.example.test/16");
+    await later.close();
+    await page.bringToFront();
     await page.getByRole("textbox", { name: "搜索书签与文件夹" }).fill("工作");
     await expect(section()).toHaveCount(0);
     await page.getByRole("button", { name: "清除搜索" }).click();
     await expect(section().locator(".bookmark-tile")).toHaveCount(14);
+    await expect(section().locator(".tile-main").first()).toHaveAttribute(
+      "href",
+      "https://recent.example.test/15",
+    );
 
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: 1000 });
